@@ -1,0 +1,11 @@
+node_modules/
+.git/
+*.md
+test_reports/
+memory/
+tests/
+yarn.lock
+frontend/node_modules/
+frontend/yarn.lock
+frontend/plugins/
+frontend/craco*.js
