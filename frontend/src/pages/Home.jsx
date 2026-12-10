@@ -67,17 +67,6 @@ export default function Home() {
             <span className="block neon-text">STORIES.</span>
           </motion.h1>
 
-          <motion.p
-            initial="hidden"
-            animate="show"
-            custom={2}
-            variants={fadeUp}
-            className="mt-8 max-w-2xl text-base md:text-lg text-white/70 leading-relaxed"
-          >
-            I&apos;m <span className="text-white">{profile.name}</span> — a full-time {profile.role.toLowerCase()}.
-            From cinematic pre-wedding films to bold commercial reels, every cut is built around story, rhythm and feel.
-          </motion.p>
-
           <motion.div
             initial="hidden"
             animate="show"
