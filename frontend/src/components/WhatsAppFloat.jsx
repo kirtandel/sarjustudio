@@ -13,7 +13,7 @@ export default function WhatsAppFloat() {
       initial={{ scale: 0, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ delay: 0.4, type: "spring", stiffness: 200, damping: 15 }}
-      className="fixed z-40 bottom-6 right-6 group"
+      className="fixed z-40 bottom-6 right-6 group keep-dark"
       aria-label="Chat on WhatsApp"
     >
       <span className="absolute inset-0 rounded-full bg-[#25D366] pulse-ring" />

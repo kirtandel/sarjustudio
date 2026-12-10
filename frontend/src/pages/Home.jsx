@@ -112,7 +112,7 @@ export default function Home() {
         </div>
 
         {/* Marquee */}
-        <div className="relative overflow-hidden border-y border-white/5 py-5 bg-[#0B0E22]">
+        <div className="relative overflow-hidden border-y border-white/5 py-5 bg-panel">
           <div className="flex marquee whitespace-nowrap text-white/30 gap-12 font-display text-3xl md:text-5xl tracking-widest">
             {Array.from({ length: 2 }).map((_, k) => (
               <div key={k} className="flex gap-12 items-center">
@@ -183,7 +183,7 @@ export default function Home() {
       </section>
 
       {/* FEATURED WORK */}
-      <section className="section-pad bg-[#080A1C] border-y border-white/5">
+      <section className="section-pad bg-base-2 border-y border-white/5">
         <div className="max-w-[1400px] mx-auto px-5 md:px-10">
           <div className="flex items-end justify-between gap-6 mb-12">
             <div>
@@ -274,7 +274,7 @@ export default function Home() {
 
       {/* CTA */}
       <section className="max-w-[1400px] mx-auto px-5 md:px-10">
-        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#160A26] via-[#0E1128] to-[#1A0E14] p-10 md:p-16">
+        <div className="relative overflow-hidden rounded-3xl border border-white/10 card-featured p-10 md:p-16">
           <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#FF2D95]/25 blur-3xl" />
           <div className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#FF6B1A]/20 blur-3xl" />
           <div className="relative grid md:grid-cols-2 gap-8 items-end">

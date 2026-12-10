@@ -94,7 +94,7 @@ export default function About() {
       </section>
 
       {/* TOOLS */}
-      <section className="section-pad bg-[#080A1C] border-y border-white/5">
+      <section className="section-pad bg-base-2 border-y border-white/5">
         <div className="max-w-[1400px] mx-auto px-5 md:px-10">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
             <div>
@@ -162,7 +162,7 @@ export default function About() {
               className="card-surface p-6 group hover:border-[#FF2D95]/40 transition-all"
             >
               <div className="flex items-start gap-4">
-                <div className={`p-3 rounded-lg bg-gradient-to-br ${skill.gradient}`}>
+                <div className={`p-3 rounded-lg bg-gradient-to-br ${skill.gradient} keep-dark`}>
                   <skill.icon size={20} className="text-white" />
                 </div>
                 <div className="flex-1">
@@ -218,7 +218,7 @@ export default function About() {
           </div>
           <h3 className="font-display text-4xl md:text-5xl leading-none">Beyond editing, I give back.</h3>
           <p className="mt-6 text-lg text-white/85 leading-relaxed">
-            I am also an audio-visual volunteer at <a href="https://www.baps.org/home.aspx" target="_blank" rel="noreferrer" className="text-[#ffff00] hover:text-[#FF6B1A] transition-colors">BAPS Swaminarayan Sanstha</a>, contributing to community projects and cultural events through my digital skills.
+            I am also an audio-visual volunteer at <a href="https://www.baps.org/home.aspx" target="_blank" rel="noreferrer" className="text-[#F59E0B] hover:text-[#FF6B1A] transition-colors">BAPS Swaminarayan Sanstha</a>, contributing to community projects and cultural events through my digital skills.
           </p>
         </div>
       </section>

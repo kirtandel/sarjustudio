@@ -153,7 +153,7 @@ export default function Contact() {
               }}
             >
               <div 
-                className={`relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br ${c.bg} p-4 md:p-7 h-full flex flex-col cursor-pointer transition-all duration-300 hover:border-white/20 hover:shadow-2xl group`}
+                className={`relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br ${c.bg} p-4 md:p-7 h-full flex flex-col cursor-pointer transition-all duration-300 hover:border-white/20 hover:shadow-2xl group keep-dark`}
                 onClick={() => {
                   if (c.external) {
                     window.open(c.href, '_blank', 'noopener,noreferrer');

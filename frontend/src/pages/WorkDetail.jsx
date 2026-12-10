@@ -129,7 +129,7 @@ export default function WorkDetail() {
   }
 
   return (
-    <main className=" min-h-screen bg-[#0B0E22]">
+    <main className=" min-h-screen bg-base">
       {/* HERO SECTION */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 radial-glow" />
@@ -158,7 +158,7 @@ export default function WorkDetail() {
         {/* Toggle Buttons - Only show for Commercial category */}
         {category === "Commercial" && (
           <div className="flex justify-center mb-0">
-            <div className="inline-flex rounded-lg border border-white/20 bg-black/40 backdrop-blur-sm p-1">
+            <div className="inline-flex rounded-lg border border-white/20 bg-black/40 backdrop-blur-sm p-1 keep-dark">
               <button
                 onClick={() => setViewMode('images')}
                 className={`px-6 py-2 rounded-md text-sm font-medium transition-all duration-300 ${
@@ -245,7 +245,7 @@ export default function WorkDetail() {
               >
                 <div className="relative w-full">
                   {!loadedImages.has(image) && (
-                    <div className="absolute inset-0 bg-gradient-to-br from-[#0B0E22] to-[#1a1f3a] animate-pulse flex items-center justify-center">
+                    <div className="absolute inset-0 bg-base-2 animate-pulse flex items-center justify-center">
                       <div className="w-8 h-8 border-2 border-white/20 rounded-lg border-t-transparent animate-spin"></div>
                     </div>
                   )}

@@ -55,9 +55,9 @@ export default function Services() {
         </div>
       </section>
 
-      {/* SERVICES GRID */}
-      <section className="section-pad max-w-[1400px] mx-auto px-5 md:px-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {/* SERVICES LIST — one per row */}
+      <section className="section-pad max-w-[1100px] mx-auto px-5 md:px-10">
+        <div className="flex flex-col gap-4 md:gap-5">
           {services.map((service, i) => {
             const Icon = serviceIcons[service.title] || Sparkles;
             return (
@@ -65,36 +65,55 @@ export default function Services() {
                 key={service.title}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: i * 0.08 }}
-                className="card-surface p-8 group hover:border-[#FF2D95]/40 transition-all relative overflow-hidden"
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.5, delay: i * 0.05 }}
+                className="card-surface group relative overflow-hidden p-5 md:p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#FF2D95]/50"
               >
-                <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-gradient-to-br from-[#FF2D95]/15 to-[#FF6B1A]/15 blur-2xl group-hover:scale-150 transition-transform duration-700" />
-                
-                <div className="relative">
-                  <div className="flex items-center gap-4 mb-6">
-                    <div className="w-14 h-14 rounded-xl bg-white/5 border border-white/10 grid place-items-center group-hover:bg-gradient-to-br group-hover:from-[#FF2D95] group-hover:to-[#FF6B1A] transition-all">
-                      <Icon size={24} className="text-white" />
-                    </div>
-                    <div>
-                      <h3 className="font-grotesk font-black text-2xl text-white mb-1">{service.title}</h3>
-                      <span className="text-xs uppercase tracking-[0.25em] text-[#FF2D95] font-semibold">{service.tag}</span>
-                    </div>
+                {/* hover glow */}
+                <div className="pointer-events-none absolute -top-20 -right-16 w-52 h-52 rounded-full bg-gradient-to-br from-[#FF2D95]/20 to-[#FF6B1A]/20 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                {/* index watermark */}
+                <span className="pointer-events-none absolute right-4 top-2 font-display text-5xl md:text-6xl leading-none text-white/5 group-hover:text-white/10 transition-colors select-none">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                {/* left accent bar */}
+                <div className="absolute left-0 top-0 h-full w-[3px] bg-gradient-to-b from-[#FF2D95] to-[#FF6B1A] origin-top scale-y-0 group-hover:scale-y-100 transition-transform duration-500" />
+
+                <div className="relative flex items-start gap-4 md:gap-6">
+                  {/* icon */}
+                  <div className="w-12 h-12 md:w-16 md:h-16 rounded-2xl bg-white/5 border border-white/10 grid place-items-center flex-shrink-0 group-hover:bg-gradient-to-br group-hover:from-[#FF2D95] group-hover:to-[#FF6B1A] transition-all">
+                    <Icon size={22} className="md:hidden text-white" />
+                    <Icon size={28} className="hidden md:block text-white" />
                   </div>
-                  
-                  <p className="text-white/70 leading-relaxed mb-6">{service.desc}</p>
-                  
-                  <div className="border-t border-white/10 pt-4">
-                    <h4 className="font-grotesk font-semibold text-white mb-3">What's Included:</h4>
-                    <ul className="space-y-2 text-sm text-white/60">
-                      {service.features?.map((feature, idx) => (
-                        <li key={idx} className="flex items-center gap-2">
-                          <div className="w-1.5 h-1.5 rounded-full bg-[#FF2D95]" />
+
+                  {/* content */}
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-3 flex-wrap pr-12">
+                      <h3 className="font-grotesk font-black text-lg md:text-2xl text-white">{service.title}</h3>
+                      <span className="text-[10px] uppercase tracking-[0.25em] font-semibold text-[#FF2D95] px-2.5 py-1 rounded-full border border-[#FF2D95]/30 bg-[#FF2D95]/10">
+                        {service.tag}
+                      </span>
+                    </div>
+
+                    <p className="mt-2 text-sm text-white/60 leading-relaxed">{service.desc}</p>
+
+                    {/* features as compact chips */}
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {service.features?.slice(0, 4).map((feature, idx) => (
+                        <span
+                          key={idx}
+                          className="inline-flex items-center gap-1.5 text-[11px] md:text-xs text-white/55 rounded-full bg-white/5 border border-white/10 px-3 py-1 group-hover:border-white/20 transition-colors"
+                        >
+                          <span className="w-1 h-1 rounded-full bg-[#FF6B1A]" />
                           {feature}
-                        </li>
+                        </span>
                       ))}
-                    </ul>
+                    </div>
                   </div>
+
+                  <ArrowUpRight
+                    size={20}
+                    className="hidden md:block flex-shrink-0 text-white/25 group-hover:text-[#FF2D95] group-hover:rotate-12 transition-all"
+                  />
                 </div>
               </motion.div>
             );

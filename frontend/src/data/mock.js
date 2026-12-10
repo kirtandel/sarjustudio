@@ -34,7 +34,7 @@ export const services = [
   
   {
     title: "Reels Editing",
-    desc: "Professional Instagram Reels editing with trendy transitions, music synchronization, and engaging effects to boost your social media presence.",
+    desc: "Trendy transitions, music sync and scroll-stopping effects for Instagram.",
     tag: "Reels",
     features: [
       "Trending transitions and effects",
@@ -46,7 +46,7 @@ export const services = [
   },
   {
     title: "Pre-Wedding Films",
-    desc: "Cinematic pre-wedding shoots, couple stories and romantic highlight reels — colour graded, music synced, story driven.",
+    desc: "Cinematic couple stories — colour graded, music synced, story driven.",
     tag: "Cinematic",
     features: [
       "Cinematic pre-wedding highlights (3-5 minutes)",
@@ -58,7 +58,7 @@ export const services = [
   },
   {
     title: "Commercial Content",
-    desc: "Brand reels, product launches and ad films designed to convert. Punchy cuts, bold typography, modern motion design.",
+    desc: "Brand reels and ad films built to convert with punchy, modern cuts.",
     tag: "Brands",
     features: [
       "Brand story development",
@@ -70,7 +70,7 @@ export const services = [
   },
   {
     title: "AI Services",
-    desc: "AI-powered creative solutions including generated images, enhanced designs, and artificial intelligence services for modern projects.",
+    desc: "AI-generated images and enhanced designs for modern creative projects.",
     tag: "AI",
     features: [
       "AI-generated images and graphics",
@@ -82,7 +82,7 @@ export const services = [
   },
   {
     title: "Video Editing",
-    desc: "Professional video editing services including color grading, sound design, motion graphics, and post-production for all types of video content.",
+    desc: "Colour grading, sound design, motion graphics and full post-production.",
     tag: "Video",
     features: [
       "Professional color grading",
@@ -94,7 +94,7 @@ export const services = [
   },
   {
     title: "Event Shoots",
-    desc: "Capturing life's special moments - birthdays, baby showers, car/bike delivery videos and celebrations — beautifully edited to preserve your memories forever.",
+    desc: "Birthdays, baby showers and celebrations — beautifully edited memories.",
     tag: "Events",
     features: [
       "Birthday & celebration videos",
@@ -106,7 +106,7 @@ export const services = [
   },
   {
     title: "Instagram Page Management",
-    desc: "End-to-end content creation, scheduling and editing for multiple Instagram pages. Reels, posts, stories — done right.",
+    desc: "Content creation, scheduling and editing that grows your Instagram.",
     tag: "Social",
     features: [
       "Content strategy & planning",
@@ -118,7 +118,7 @@ export const services = [
   },
   {
     title: "Graphic Design",
-    desc: "Posters, thumbnails, brand kits and motion graphics built in Photoshop, Lightroom and After Effects.",
+    desc: "Posters, thumbnails and brand kits crafted in Adobe Creative Suite.",
     tag: "Visual",
     features: [
       "Brand identity design",
@@ -130,7 +130,7 @@ export const services = [
   },
   {
     title: "Drone Services",
-    desc: "Aerial photography and videography with certified pilot expertise. Perfect for events, real estate, and cinematic shots.",
+    desc: "Certified aerial photography and videography for events and real estate.",
     tag: "Aerial",
     features: [
       "Certified drone pilot services",
@@ -142,7 +142,7 @@ export const services = [
   },
   {
     title: "Product Shoots",
-    desc: "Professional product photography and videography for e-commerce, brands, and marketing campaigns with studio-quality results.",
+    desc: "Studio-quality product photography and 360° video for e-commerce.",
     tag: "Studio",
     features: [
       "Studio product photography",
@@ -154,7 +154,7 @@ export const services = [
   },
   {
     title: "Photo Editing",
-    desc: "Professional photo editing services including retouching, color correction, background removal, and enhancement for all types of images.",
+    desc: "Retouching, colour correction and background removal for any image.",
     tag: "Editing",
     features: [
       "Professional photo retouching",
@@ -166,7 +166,7 @@ export const services = [
   },
   {
     title: "Website Designing",
-    desc: "Modern, responsive website design and development. Beautiful UI/UX that represents your brand and converts visitors.",
+    desc: "Modern, responsive websites with UI/UX that converts visitors.",
     tag: "Digital",
     features: [
       "Custom website design",

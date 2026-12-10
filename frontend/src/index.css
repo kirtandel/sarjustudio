@@ -4,9 +4,61 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---------- Theme tokens (dark = default) ---------- */
+:root,
+html.dark {
+  --c-white: 255 255 255;
+  --bg: #070817;
+  --bg-2: #080A1C;
+  --panel: #0E1128;
+  --nav-bg: rgba(7, 8, 23, 0.85);
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --fg: #F5F5F7;
+  --line-soft: rgba(255, 255, 255, 0.06);
+  --scroll-track: #0E1128;
+  --card-1: rgba(22, 26, 51, 0.85);
+  --card-2: rgba(14, 17, 40, 0.85);
+  --card-shadow: none;
+  --ghost-fg: #F5F5F7;
+  --ghost-border: rgba(255, 255, 255, 0.18);
+  --feat-1: #160A26;
+  --feat-2: #0E1128;
+  --feat-3: #1A0E14;
+}
+
+html.light {
+  --c-white: 18 22 48;
+  --bg: #F4F5FB;
+  --bg-2: #EBEDF8;
+  --panel: #FFFFFF;
+  --nav-bg: rgba(255, 255, 255, 0.85);
+  --grid-line: rgba(18, 22, 48, 0.06);
+  --fg: #121630;
+  --line-soft: rgba(18, 22, 48, 0.08);
+  --scroll-track: #E4E7F4;
+  --card-1: rgba(255, 255, 255, 0.95);
+  --card-2: rgba(243, 245, 252, 0.95);
+  --card-shadow: 0 10px 30px rgba(18, 22, 48, 0.06);
+  --ghost-fg: #121630;
+  --ghost-border: rgba(18, 22, 48, 0.18);
+  --feat-1: #FDEAF3;
+  --feat-2: #EDEFFB;
+  --feat-3: #FFF0E5;
+}
+
+html { color-scheme: dark; }
+html.light { color-scheme: light; }
+
+/* Smooth theme swap on the big surfaces */
+html, body, #root, .App,
+.card-surface, .video-card, .card-featured,
+.bg-base, .bg-base-2, .bg-panel, .nav-solid {
+  transition: background-color 400ms ease, border-color 400ms ease, color 400ms ease;
+}
+
 html, body, #root {
-  background-color: #070817;
-  color: #F5F5F7;
+  background-color: var(--bg);
+  color: var(--fg);
 }
 
 body {
@@ -37,7 +89,7 @@ body {
   height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #0E1128;
+  background: var(--scroll-track);
 }
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, #FF2D95, #FF6B1A);
@@ -67,12 +119,43 @@ body {
     --ring: 327 100% 59%;
     --radius: 0.75rem;
   }
+
+  html.light {
+    --background: 228 33% 97%;
+    --foreground: 232 40% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 232 40% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 232 40% 11%;
+    --primary: 327 100% 59%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 230 30% 92%;
+    --secondary-foreground: 232 40% 11%;
+    --muted: 230 30% 92%;
+    --muted-foreground: 230 10% 40%;
+    --accent: 22 100% 55%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 230 20% 86%;
+    --input: 230 20% 86%;
+    --ring: 327 100% 59%;
+  }
 }
 
 @layer base {
   * { @apply border-border; }
-  body { @apply bg-background text-foreground; }
 }
+
+/* ---------- Theme-aware surface helpers ---------- */
+.bg-base { background-color: var(--bg); }
+.bg-base-2 { background-color: var(--bg-2); }
+.bg-panel { background-color: var(--panel); }
+.nav-solid { background-color: var(--nav-bg); }
+.card-featured { background: linear-gradient(135deg, var(--feat-1), var(--feat-2), var(--feat-3)); }
+
+/* Force a subtree to keep white text (for fixed dark/colored panels) */
+.keep-dark { --c-white: 255 255 255; }
 
 /* Neon utilities */
 .neon-text {
@@ -119,14 +202,18 @@ body {
 
 .grid-bg {
   background-image:
-    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
 .radial-glow {
   background: radial-gradient(ellipse at top, rgba(255,45,149,0.18), transparent 60%),
               radial-gradient(ellipse at bottom right, rgba(255,107,26,0.14), transparent 60%);
+}
+html.light .radial-glow {
+  background: radial-gradient(ellipse at top, rgba(255,45,149,0.10), transparent 60%),
+              radial-gradient(ellipse at bottom right, rgba(255,107,26,0.08), transparent 60%);
 }
 
 @keyframes marquee {

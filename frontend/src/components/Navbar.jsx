@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { NavLink, Link, useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
+import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { to: "/", label: "Home" },
@@ -32,7 +33,7 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
-        scrolled ? "bg-[#070817]/85 backdrop-blur-xl border-b border-white/5" : "bg-transparent"
+        scrolled ? "nav-solid backdrop-blur-xl border-b border-white/5" : "bg-transparent"
       }`}
     >
       <div className="max-w-[1400px] mx-auto px-5 md:px-10 h-[72px] flex items-center justify-between">
@@ -74,13 +75,16 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <button
-          onClick={() => setOpen((v) => !v)}
-          className="md:hidden w-11 h-11 grid place-items-center rounded-full border border-white/10 text-white"
-          aria-label="Open menu"
-        >
-          {open ? <X size={20} /> : <Menu size={20} />}
-        </button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <button
+            onClick={() => setOpen((v) => !v)}
+            className="md:hidden w-11 h-11 grid place-items-center rounded-full border border-white/10 text-white"
+            aria-label="Open menu"
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
       </div>
 
       <AnimatePresence>
@@ -90,7 +94,7 @@ export default function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="md:hidden bg-[#0B0E22] border-t border-white/5 overflow-hidden"
+            className="md:hidden bg-panel border-t border-white/5 overflow-hidden"
           >
             <div className="px-5 py-4 flex flex-col">
               {links.map((l) => (

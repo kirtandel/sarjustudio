@@ -16,7 +16,7 @@ export default function VideoCard({ project, index = 0 }) {
       >
         <div className="relative overflow-hidden rounded-lg">
           {!isLoaded && (
-            <div className="absolute inset-0 bg-gradient-to-br from-[#0B0E22] to-[#1a1f3a] animate-pulse flex items-center justify-center">
+            <div className="absolute inset-0 bg-base-2 animate-pulse flex items-center justify-center">
               <div className="w-8 h-8 border-2 border-white/20 rounded-lg border-t-transparent animate-spin"></div>
             </div>
           )}
@@ -28,7 +28,7 @@ export default function VideoCard({ project, index = 0 }) {
             }`}
             onLoad={() => setIsLoaded(true)}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 keep-dark">
             <div className="absolute bottom-4 right-4">
               <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center group-hover:bg-[#FF2D95] transition-colors">
                 <ArrowUpRight size={18} className="text-white" />

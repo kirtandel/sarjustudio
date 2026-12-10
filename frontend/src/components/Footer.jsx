@@ -5,7 +5,7 @@ import { profile } from "../data/mock";
 
 export default function Footer() {
   return (
-    <footer className="relative mt-24 border-t border-white/5 bg-[#070817]">
+    <footer className="relative mt-24 border-t border-white/5 bg-base">
       <div className="shimmer-divider" />
       <div className="max-w-[1400px] mx-auto px-5 md:px-10 py-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
