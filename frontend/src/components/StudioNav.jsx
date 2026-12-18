@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Instagram, Aperture } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import { profile, socials } from "../data/mock";
-import { fetchMenuImages } from "../services/cloudinary";
 
 const navItems = [
   { to: "/", code: "01", label: "Index", sub: "Studio Showcase & Reel", key: "INDEX", color: "#7C5CFF" },
@@ -17,44 +16,12 @@ const navItems = [
 export default function StudioNav() {
   const [open, setOpen] = useState(false);
   const [hoveredIdx, setHoveredIdx] = useState(0);
-  const [menuImages, setMenuImages] = useState([]);
   const [hoverMenu, setHoverMenu] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
     setOpen(false);
   }, [location.pathname]);
-
-  useEffect(() => {
-    let active = true;
-    fetchMenuImages().then((imgs) => {
-      if (active) setMenuImages(imgs);
-    });
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    menuImages.forEach((m) => {
-      const src = m.url || m.thumbUrl;
-      if (src) {
-        const img = new Image();
-        img.src = src;
-      }
-    });
-  }, [menuImages]);
-
-  const previewFor = (item) => {
-    if (!item) return undefined;
-    const match = menuImages.find(
-      (m) =>
-        String(m.publicId || "")
-          .replace(/_[a-z0-9]+$/i, "")
-          .toUpperCase() === item.key
-    );
-    return match ? match.url || match.thumbUrl : undefined;
-  };
 
   useEffect(() => {
     if (!open) return;
@@ -100,8 +67,6 @@ export default function StudioNav() {
       window.removeEventListener("keydown", onKey);
     };
   }, []);
-
-  const previewSrc = previewFor(navItems[hoveredIdx]);
 
   return (
     <>
@@ -237,7 +202,7 @@ export default function StudioNav() {
         </div>
       </div>
 
-      {/* FULLSCREEN MENU — full-bleed reactive image + centered list */}
+      {/* FULLSCREEN MENU — full-bleed reactive word + centered list */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -248,22 +213,24 @@ export default function StudioNav() {
             transition={{ duration: 0.65, ease: [0.77, 0, 0.175, 1] }}
             className="fixed inset-0 z-40 flex h-[100dvh] flex-col overflow-hidden text-white"
           >
-            {/* Full-bleed reactive image */}
-            <div className="absolute inset-0 bg-[#070709]">
-              <AnimatePresence>
-                <motion.img
-                  key={previewSrc}
-                  src={previewSrc}
-                  alt={navItems[hoveredIdx]?.label}
-                  initial={{ opacity: 0, scale: 1.06 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
-              </AnimatePresence>
-              <div className="absolute inset-0 bg-black/55" />
-              <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/30 to-black/85" />
+            {/* Full-bleed reactive word — real text replaces the image */}
+            <div className="absolute inset-0 overflow-hidden bg-[#070709]">
+              <div aria-hidden className="absolute inset-0 grid place-items-center">
+                <AnimatePresence mode="popLayout">
+                  <motion.span
+                    key={navItems[hoveredIdx]?.key}
+                    initial={{ opacity: 0, scale: 1.1, filter: "blur(16px)" }}
+                    animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+                    exit={{ opacity: 0, scale: 0.94, filter: "blur(16px)" }}
+                    transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                    className="select-none whitespace-nowrap font-display text-[clamp(88px,27vw,400px)] font-extrabold uppercase leading-none tracking-tight opacity-[0.18]"
+                    style={{ color: navItems[hoveredIdx]?.color }}
+                  >
+                    {navItems[hoveredIdx]?.label}
+                  </motion.span>
+                </AnimatePresence>
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-transparent to-black/80" />
             </div>
 
             {/* Top strip */}
