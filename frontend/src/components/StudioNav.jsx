@@ -3,7 +3,6 @@ import { NavLink, Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, X, Instagram, Mail, Phone } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
-import Magnetic from "./motion/Magnetic";
 import { profile, socials } from "../data/mock";
 import { fetchMenuImages } from "../services/cloudinary";
 
@@ -18,8 +17,8 @@ const navItems = [
 export default function StudioNav() {
   const [open, setOpen] = useState(false);
   const [hoveredIdx, setHoveredIdx] = useState(0);
-  const [scrollPct, setScrollPct] = useState(0);
   const [menuImages, setMenuImages] = useState([]);
+  const [hoverMenu, setHoverMenu] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -86,22 +85,11 @@ export default function StudioNav() {
     const onKey = (e) => {
       if (e.key === "Escape") setOpen(false);
     };
-    const onScroll = () => {
-      const h = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollPct(h > 0 ? Math.round((window.scrollY / h) * 100) : 0);
-    };
-    onScroll();
     window.addEventListener("keydown", onKey);
-    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.removeEventListener("keydown", onKey);
-      window.removeEventListener("scroll", onScroll);
     };
-  }, [location.pathname]);
-
-  const activeRouteIdx = navItems.findIndex((item) =>
-    item.to === "/" ? location.pathname === "/" : location.pathname.startsWith(item.to)
-  );
+  }, []);
 
   const previewSrc = previewFor(navItems[hoveredIdx]);
 
@@ -128,66 +116,74 @@ export default function StudioNav() {
           <div className="hidden sm:block">
             <ThemeToggle />
           </div>
-
-          <Magnetic strength={0.2}>
-            <button
-              type="button"
-              onClick={() => setOpen((v) => !v)}
-              aria-expanded={open}
-              aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-              data-cursor={open ? "CLOSE" : "MENU"}
-              className="group flex items-center gap-2 rounded-full border border-white/15 bg-[var(--nav-bg)] px-3 py-1.5 font-mono-tech text-[10px] font-medium uppercase tracking-[0.2em] backdrop-blur-xl transition-all hover:border-brand-rec"
-            >
-              <span className="hidden sm:inline">{open ? "Close" : "Menu"}</span>
-              <span className="relative flex h-3.5 w-3.5 items-center justify-center">
-                {open ? (
-                  <X size={13} />
-                ) : (
-                  <span className="flex flex-col gap-[3px]">
-                    <span className="h-[1.5px] w-3.5 bg-current transition-transform duration-300 group-hover:translate-x-0.5" />
-                    <span className="h-[1.5px] w-2 self-end bg-brand-rec transition-all duration-300 group-hover:w-3.5" />
-                  </span>
-                )}
-              </span>
-            </button>
-          </Magnetic>
         </div>
       </header>
 
-      {/* RIGHT-EDGE VERTICAL INDEX RAIL (Desktop lg+) */}
-      <aside
-        aria-label="Studio route index"
-        className="fixed right-3.5 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center gap-3 lg:flex"
+      {/* CENTER-RIGHT RADIAL MENU — hover slides a semicircle out of the right edge */}
+      <div
+        className="fixed right-0 top-1/2 z-50 -translate-y-1/2"
+        onMouseEnter={() => !open && setHoverMenu(true)}
+        onMouseLeave={() => setHoverMenu(false)}
       >
-        <div className="font-mono-tech text-[8px] tracking-[0.2em] text-white/40 [writing-mode:vertical-rl]">
-          {String(scrollPct).padStart(3, "0")}%
-        </div>
-        <div className="flex flex-col items-center gap-1.5 rounded-full border border-white/10 bg-[var(--nav-bg)] px-1 py-2 backdrop-blur-md">
-          {navItems.map((item, idx) => {
-            const isActive = idx === activeRouteIdx;
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                title={item.label}
-                aria-label={item.label}
-                className="group relative flex h-4 w-4 items-center justify-center"
+        <div className="relative flex items-center">
+          <AnimatePresence>
+            {hoverMenu && !open && (
+              <motion.nav
+                key="semicircle-menu"
+                initial={{ opacity: 0, x: 70, scale: 0.92 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                exit={{ opacity: 0, x: 70, scale: 0.92 }}
+                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                aria-label="Primary navigation"
+                className="absolute inset-y-0 right-0 my-auto flex h-[min(460px,78vh)] w-[250px] flex-col justify-center gap-0.5 overflow-hidden rounded-l-full border border-white/12 bg-[var(--nav-bg)] py-10 pl-9 pr-5 text-[var(--fg)] shadow-[0_30px_80px_rgba(0,0,0,0.3)] backdrop-blur-2xl"
               >
-                <span
-                  className={`block rounded-full transition-all duration-300 ${
-                    isActive
-                      ? "h-3 w-1 bg-brand-rec"
-                      : "h-1 w-1 bg-white/30 group-hover:scale-150 group-hover:bg-white"
-                  }`}
-                />
-                <span className="pointer-events-none absolute right-7 whitespace-nowrap rounded-full border border-white/10 bg-panel px-2 py-0.5 font-mono-tech text-[9px] uppercase tracking-[0.18em] opacity-0 transition-opacity group-hover:opacity-100">
-                  {item.code} {item.label}
-                </span>
-              </Link>
-            );
-          })}
+                {navItems.map((item) => (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    onClick={() => setHoverMenu(false)}
+                    className="group flex items-center justify-between gap-2 rounded-full px-2 py-1.5 transition-colors hover:bg-white/10"
+                  >
+                    <span className="flex items-center gap-2">
+                      <span className="font-mono-tech text-[9px] tracking-[0.2em] text-white/40">
+                        {item.code}
+                      </span>
+                      <span
+                        className="font-display text-sm font-bold tracking-tight"
+                        style={{ color: item.color }}
+                      >
+                        {item.label}
+                      </span>
+                    </span>
+                    <ArrowUpRight
+                      size={13}
+                      className="text-white/40 transition-transform duration-300 group-hover:rotate-45"
+                    />
+                  </Link>
+                ))}
+              </motion.nav>
+            )}
+          </AnimatePresence>
+
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+            data-cursor={open ? "CLOSE" : "MENU"}
+            className="relative z-10 grid h-14 w-9 shrink-0 place-items-center rounded-l-full border border-white/15 bg-[var(--nav-bg)] text-[var(--fg)] backdrop-blur-xl transition-colors hover:border-brand-rec"
+          >
+            {open ? (
+              <X size={15} />
+            ) : (
+              <span className="flex flex-col gap-[3px]">
+                <span className="h-[1.5px] w-3.5 bg-current" />
+                <span className="h-[1.5px] w-2 self-end bg-brand-rec" />
+              </span>
+            )}
+          </button>
         </div>
-      </aside>
+      </div>
 
       {/* FULLSCREEN INTERACTIVE CINEMA OVERLAY */}
       <AnimatePresence>
