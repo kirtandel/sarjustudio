@@ -34,7 +34,7 @@ export const services = [
   
   {
     title: "Reels Editing",
-    desc: "Professional Instagram Reels editing with trendy transitions, music synchronization, and engaging effects to boost your social media presence.",
+    desc: "Trendy transitions, music sync and scroll-stopping effects for Instagram.",
     tag: "Reels",
     features: [
       "Trending transitions and effects",
@@ -46,7 +46,7 @@ export const services = [
   },
   {
     title: "Pre-Wedding Films",
-    desc: "Cinematic pre-wedding shoots, couple stories and romantic highlight reels — colour graded, music synced, story driven.",
+    desc: "Cinematic couple stories — colour graded, music synced, story driven.",
     tag: "Cinematic",
     features: [
       "Cinematic pre-wedding highlights (3-5 minutes)",
@@ -58,7 +58,7 @@ export const services = [
   },
   {
     title: "Commercial Content",
-    desc: "Brand reels, product launches and ad films designed to convert. Punchy cuts, bold typography, modern motion design.",
+    desc: "Brand reels and ad films built to convert with punchy, modern cuts.",
     tag: "Brands",
     features: [
       "Brand story development",
@@ -70,7 +70,7 @@ export const services = [
   },
   {
     title: "AI Services",
-    desc: "AI-powered creative solutions including generated images, enhanced designs, and artificial intelligence services for modern projects.",
+    desc: "AI-generated images and enhanced designs for modern creative projects.",
     tag: "AI",
     features: [
       "AI-generated images and graphics",
@@ -82,7 +82,7 @@ export const services = [
   },
   {
     title: "Video Editing",
-    desc: "Professional video editing services including color grading, sound design, motion graphics, and post-production for all types of video content.",
+    desc: "Colour grading, sound design, motion graphics and full post-production.",
     tag: "Video",
     features: [
       "Professional color grading",
@@ -94,7 +94,7 @@ export const services = [
   },
   {
     title: "Event Shoots",
-    desc: "Capturing life's special moments - birthdays, baby showers, car/bike delivery videos and celebrations — beautifully edited to preserve your memories forever.",
+    desc: "Birthdays, baby showers and celebrations — beautifully edited memories.",
     tag: "Events",
     features: [
       "Birthday & celebration videos",
@@ -106,7 +106,7 @@ export const services = [
   },
   {
     title: "Instagram Page Management",
-    desc: "End-to-end content creation, scheduling and editing for multiple Instagram pages. Reels, posts, stories — done right.",
+    desc: "Content creation, scheduling and editing that grows your Instagram.",
     tag: "Social",
     features: [
       "Content strategy & planning",
@@ -118,7 +118,7 @@ export const services = [
   },
   {
     title: "Graphic Design",
-    desc: "Posters, thumbnails, brand kits and motion graphics built in Photoshop, Lightroom and After Effects.",
+    desc: "Posters, thumbnails and brand kits crafted in Adobe Creative Suite.",
     tag: "Visual",
     features: [
       "Brand identity design",
@@ -130,7 +130,7 @@ export const services = [
   },
   {
     title: "Drone Services",
-    desc: "Aerial photography and videography with certified pilot expertise. Perfect for events, real estate, and cinematic shots.",
+    desc: "Certified aerial photography and videography for events and real estate.",
     tag: "Aerial",
     features: [
       "Certified drone pilot services",
@@ -142,7 +142,7 @@ export const services = [
   },
   {
     title: "Product Shoots",
-    desc: "Professional product photography and videography for e-commerce, brands, and marketing campaigns with studio-quality results.",
+    desc: "Studio-quality product photography and 360° video for e-commerce.",
     tag: "Studio",
     features: [
       "Studio product photography",
@@ -154,7 +154,7 @@ export const services = [
   },
   {
     title: "Photo Editing",
-    desc: "Professional photo editing services including retouching, color correction, background removal, and enhancement for all types of images.",
+    desc: "Retouching, colour correction and background removal for any image.",
     tag: "Editing",
     features: [
       "Professional photo retouching",
@@ -166,7 +166,7 @@ export const services = [
   },
   {
     title: "Website Designing",
-    desc: "Modern, responsive website design and development. Beautiful UI/UX that represents your brand and converts visitors.",
+    desc: "Modern, responsive websites with UI/UX that converts visitors.",
     tag: "Digital",
     features: [
       "Custom website design",
@@ -179,15 +179,15 @@ export const services = [
 ];
 
 export const tools = [
-  { name: "Adobe Premiere Pro", gradient: "from-[#FF2D95] to-[#FF1493]" },
-  { name: "DaVinci Resolve", gradient: "from-[#FF6B1A] to-[#00D4FF]" },
-  { name: "After Effects", gradient: "from-[#FF2D95] to-[#7C3AED]" },
-  { name: "CapCut Pro", gradient: "from-[#FF6B1A] to-[#10B981]" },
-  { name: "Adobe Photoshop", gradient: "from-[#FF2D95] to-[#EC4899]" },
-  { name: "Adobe Lightroom", gradient: "from-[#FF6B1A] to-[#F59E0B]" },
-  { name: "Canva Pro", gradient: "from-[#FF2D95] to-[#8B5CF6]" },
-  { name: "Adobe Illustrator", gradient: "from-[#FF6B1A] to-[#EF4444]" },
-  { name: "AI Tools", gradient: "from-[#FF2D95] to-[#F97316]" },
+  { name: "Adobe Premiere Pro", gradient: "from-[#FF2D6F] to-[#FF1493]" },
+  { name: "DaVinci Resolve", gradient: "from-[#FF7A1A] to-[#00D4FF]" },
+  { name: "After Effects", gradient: "from-[#FF2D6F] to-[#7C3AED]" },
+  { name: "CapCut Pro", gradient: "from-[#FF7A1A] to-[#10B981]" },
+  { name: "Adobe Photoshop", gradient: "from-[#FF2D6F] to-[#EC4899]" },
+  { name: "Adobe Lightroom", gradient: "from-[#FF7A1A] to-[#F59E0B]" },
+  { name: "Canva Pro", gradient: "from-[#FF2D6F] to-[#8B5CF6]" },
+  { name: "Adobe Illustrator", gradient: "from-[#FF7A1A] to-[#EF4444]" },
+  { name: "AI Tools", gradient: "from-[#FF2D6F] to-[#F97316]" },
 ];
 
 export const journey = [
@@ -205,45 +205,135 @@ export const projects = [
   {
     id: 1,
     category: "Pre-Wedding",
+    title: "Pre-Wedding Films",
+    discipline: "Cinematic",
+    description: "Cinematic couple stories — colour graded, music synced and story driven.",
     poster: "https://lh3.googleusercontent.com/d/1rXytVsGKS-cD79KpzPMLqJ6G7bzJ42Xt=w800-h600",
   },
   {
     id: 2,
     category: "Graphic Design",
+    title: "Graphic Design",
+    discipline: "Design",
+    description: "Posters, thumbnails and brand kits crafted with clean visual hierarchy.",
     poster: "https://lh3.googleusercontent.com/d/15vwDb76tZCMWyt3TYts41HdMV7qNPl5L=w800-h600",
   },
   {
     id: 3,
     category: "Events",
+    title: "Event Shoots",
+    discipline: "Events",
+    description: "Birthdays, celebrations and ceremonies edited into lasting memories.",
     poster: "https://lh3.googleusercontent.com/d/1FXqI8fRvIiKihEBL2cuzpNqyKz4ClbAR=w800-h600",
   },
   {
     id: 4,
     category: "Website Design",
+    title: "Website Design",
+    discipline: "Digital",
+    description: "Modern responsive websites with UI/UX built to convert visitors.",
     poster: "https://lh3.googleusercontent.com/d/1dgSZ-fXE6SrHw7yPMfUPa7l14FrwBNIz=w800-h600",
   },
   {
     id: 5,
     category: "Drone Service",
+    title: "Drone Services",
+    discipline: "Aerial",
+    description: "Certified aerial photography and videography for events and real estate.",
     poster: "https://lh3.googleusercontent.com/d/1rkyqR_5dmvZzpll9jN39FnfwNYNTtZxB=w800-h600",
   },
-  
   {
     id: 6,
     category: "Product Shoot",
+    title: "Product Shoots",
+    discipline: "Studio",
+    description: "Studio-quality product photography and 360° video for e-commerce.",
     poster: "https://lh3.googleusercontent.com/d/1g6Y--WQ7CWDy-K2Z9j0wAq9d0RiyCSFE=w800-h600",
   },
   {
     id: 7,
     category: "Commercial",
+    title: "Commercial Shoots",
+    discipline: "Brands",
+    description: "Brand reels and ad films built to convert with punchy, modern cuts.",
     poster: "https://lh3.googleusercontent.com/d/1NVcgsoNO417QEZRYFxDZT5yes2_8LHOJ=w800-h600",
   },
   {
     id: 8,
     category: "Branding",
+    title: "Branding",
+    discipline: "Identity",
+    description: "Complete brand identity — logos, typography and colour systems.",
     poster: "https://lh3.googleusercontent.com/d/12mB6NQjBlEJuex8Ywhzhfa0qYyAQK7dN=w800-h600",
   },
 ];
+
+export const workDetails = {
+  "Pre-Wedding": {
+    title: "Pre-Wedding Films",
+    discipline: "Cinematic",
+    subtitle: "Romantic Indian Pre-Wedding Photography",
+    description:
+      "Capturing beautiful moments before the big day. Traditional and contemporary Indian pre-wedding shoots with romantic couple portraits, candid moments, and cultural celebrations.",
+    color: "#FF2D6F",
+  },
+  "Graphic Design": {
+    title: "Graphic Design",
+    discipline: "Design",
+    subtitle: "Creative Visual Design Solutions",
+    description:
+      "Professional graphic design including posters, banners, advertisements, logos, and brand identity materials for Indian businesses and events.",
+    color: "#FF7A1A",
+  },
+  Events: {
+    title: "Event Shoots",
+    discipline: "Events",
+    subtitle: "Memorable Event Photography",
+    description:
+      "Capturing special moments from birthdays, car deliveries, festivals, house warming ceremonies, and other celebrations across India.",
+    color: "#10B981",
+  },
+  "Website Design": {
+    title: "Website Design",
+    discipline: "Digital",
+    subtitle: "Modern Web Design Solutions",
+    description:
+      "Beautiful and functional website designs for cafes, hotels, shops, gyms, and other businesses with Indian aesthetics and modern UI/UX.",
+    color: "#06B6D4",
+  },
+  "Drone Service": {
+    title: "Drone Services",
+    discipline: "Aerial",
+    subtitle: "Aerial Photography & Videography",
+    description:
+      "Stunning aerial shots using certified drone services for real estate, events, landscapes, and industrial projects across India.",
+    color: "#8B5CF6",
+  },
+  "Product Shoot": {
+    title: "Product Shoots",
+    discipline: "Studio",
+    subtitle: "Professional Product Photography",
+    description:
+      "High-quality product photography for cosmetics, food, dishes, accessories, equipment, and various products with studio lighting and creative setups.",
+    color: "#EF4444",
+  },
+  Commercial: {
+    title: "Commercial Shoots",
+    discipline: "Brands",
+    subtitle: "Commercial Photography & Videography",
+    description:
+      "Professional commercial photography for cafe interiors, houses, offices, interior design projects, and business spaces across India.",
+    color: "#F59E0B",
+  },
+  Branding: {
+    title: "Branding",
+    discipline: "Identity",
+    subtitle: "Brand Identity & Design Systems",
+    description:
+      "Complete brand identity systems — logos, typography, colour palettes, and guidelines that make businesses instantly recognisable across India.",
+    color: "#7C5CFF",
+  },
+};
 
 export const testimonials = [
   {
