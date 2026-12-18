@@ -179,15 +179,15 @@ export const services = [
 ];
 
 export const tools = [
-  { name: "Adobe Premiere Pro", gradient: "from-[#FF2D95] to-[#FF1493]" },
-  { name: "DaVinci Resolve", gradient: "from-[#FF6B1A] to-[#00D4FF]" },
-  { name: "After Effects", gradient: "from-[#FF2D95] to-[#7C3AED]" },
-  { name: "CapCut Pro", gradient: "from-[#FF6B1A] to-[#10B981]" },
-  { name: "Adobe Photoshop", gradient: "from-[#FF2D95] to-[#EC4899]" },
-  { name: "Adobe Lightroom", gradient: "from-[#FF6B1A] to-[#F59E0B]" },
-  { name: "Canva Pro", gradient: "from-[#FF2D95] to-[#8B5CF6]" },
-  { name: "Adobe Illustrator", gradient: "from-[#FF6B1A] to-[#EF4444]" },
-  { name: "AI Tools", gradient: "from-[#FF2D95] to-[#F97316]" },
+  { name: "Adobe Premiere Pro", gradient: "from-[#FF2D6F] to-[#FF1493]" },
+  { name: "DaVinci Resolve", gradient: "from-[#FF7A1A] to-[#00D4FF]" },
+  { name: "After Effects", gradient: "from-[#FF2D6F] to-[#7C3AED]" },
+  { name: "CapCut Pro", gradient: "from-[#FF7A1A] to-[#10B981]" },
+  { name: "Adobe Photoshop", gradient: "from-[#FF2D6F] to-[#EC4899]" },
+  { name: "Adobe Lightroom", gradient: "from-[#FF7A1A] to-[#F59E0B]" },
+  { name: "Canva Pro", gradient: "from-[#FF2D6F] to-[#8B5CF6]" },
+  { name: "Adobe Illustrator", gradient: "from-[#FF7A1A] to-[#EF4444]" },
+  { name: "AI Tools", gradient: "from-[#FF2D6F] to-[#F97316]" },
 ];
 
 export const journey = [
@@ -205,45 +205,135 @@ export const projects = [
   {
     id: 1,
     category: "Pre-Wedding",
+    title: "Pre-Wedding Films",
+    discipline: "Cinematic",
+    description: "Cinematic couple stories — colour graded, music synced and story driven.",
     poster: "https://lh3.googleusercontent.com/d/1rXytVsGKS-cD79KpzPMLqJ6G7bzJ42Xt=w800-h600",
   },
   {
     id: 2,
     category: "Graphic Design",
+    title: "Graphic Design",
+    discipline: "Design",
+    description: "Posters, thumbnails and brand kits crafted with clean visual hierarchy.",
     poster: "https://lh3.googleusercontent.com/d/15vwDb76tZCMWyt3TYts41HdMV7qNPl5L=w800-h600",
   },
   {
     id: 3,
     category: "Events",
+    title: "Event Shoots",
+    discipline: "Events",
+    description: "Birthdays, celebrations and ceremonies edited into lasting memories.",
     poster: "https://lh3.googleusercontent.com/d/1FXqI8fRvIiKihEBL2cuzpNqyKz4ClbAR=w800-h600",
   },
   {
     id: 4,
     category: "Website Design",
+    title: "Website Design",
+    discipline: "Digital",
+    description: "Modern responsive websites with UI/UX built to convert visitors.",
     poster: "https://lh3.googleusercontent.com/d/1dgSZ-fXE6SrHw7yPMfUPa7l14FrwBNIz=w800-h600",
   },
   {
     id: 5,
     category: "Drone Service",
+    title: "Drone Services",
+    discipline: "Aerial",
+    description: "Certified aerial photography and videography for events and real estate.",
     poster: "https://lh3.googleusercontent.com/d/1rkyqR_5dmvZzpll9jN39FnfwNYNTtZxB=w800-h600",
   },
-  
   {
     id: 6,
     category: "Product Shoot",
+    title: "Product Shoots",
+    discipline: "Studio",
+    description: "Studio-quality product photography and 360° video for e-commerce.",
     poster: "https://lh3.googleusercontent.com/d/1g6Y--WQ7CWDy-K2Z9j0wAq9d0RiyCSFE=w800-h600",
   },
   {
     id: 7,
     category: "Commercial",
+    title: "Commercial Shoots",
+    discipline: "Brands",
+    description: "Brand reels and ad films built to convert with punchy, modern cuts.",
     poster: "https://lh3.googleusercontent.com/d/1NVcgsoNO417QEZRYFxDZT5yes2_8LHOJ=w800-h600",
   },
   {
     id: 8,
     category: "Branding",
+    title: "Branding",
+    discipline: "Identity",
+    description: "Complete brand identity — logos, typography and colour systems.",
     poster: "https://lh3.googleusercontent.com/d/12mB6NQjBlEJuex8Ywhzhfa0qYyAQK7dN=w800-h600",
   },
 ];
+
+export const workDetails = {
+  "Pre-Wedding": {
+    title: "Pre-Wedding Films",
+    discipline: "Cinematic",
+    subtitle: "Romantic Indian Pre-Wedding Photography",
+    description:
+      "Capturing beautiful moments before the big day. Traditional and contemporary Indian pre-wedding shoots with romantic couple portraits, candid moments, and cultural celebrations.",
+    color: "#FF2D6F",
+  },
+  "Graphic Design": {
+    title: "Graphic Design",
+    discipline: "Design",
+    subtitle: "Creative Visual Design Solutions",
+    description:
+      "Professional graphic design including posters, banners, advertisements, logos, and brand identity materials for Indian businesses and events.",
+    color: "#FF7A1A",
+  },
+  Events: {
+    title: "Event Shoots",
+    discipline: "Events",
+    subtitle: "Memorable Event Photography",
+    description:
+      "Capturing special moments from birthdays, car deliveries, festivals, house warming ceremonies, and other celebrations across India.",
+    color: "#10B981",
+  },
+  "Website Design": {
+    title: "Website Design",
+    discipline: "Digital",
+    subtitle: "Modern Web Design Solutions",
+    description:
+      "Beautiful and functional website designs for cafes, hotels, shops, gyms, and other businesses with Indian aesthetics and modern UI/UX.",
+    color: "#06B6D4",
+  },
+  "Drone Service": {
+    title: "Drone Services",
+    discipline: "Aerial",
+    subtitle: "Aerial Photography & Videography",
+    description:
+      "Stunning aerial shots using certified drone services for real estate, events, landscapes, and industrial projects across India.",
+    color: "#8B5CF6",
+  },
+  "Product Shoot": {
+    title: "Product Shoots",
+    discipline: "Studio",
+    subtitle: "Professional Product Photography",
+    description:
+      "High-quality product photography for cosmetics, food, dishes, accessories, equipment, and various products with studio lighting and creative setups.",
+    color: "#EF4444",
+  },
+  Commercial: {
+    title: "Commercial Shoots",
+    discipline: "Brands",
+    subtitle: "Commercial Photography & Videography",
+    description:
+      "Professional commercial photography for cafe interiors, houses, offices, interior design projects, and business spaces across India.",
+    color: "#F59E0B",
+  },
+  Branding: {
+    title: "Branding",
+    discipline: "Identity",
+    subtitle: "Brand Identity & Design Systems",
+    description:
+      "Complete brand identity systems — logos, typography, colour palettes, and guidelines that make businesses instantly recognisable across India.",
+    color: "#7C5CFF",
+  },
+};
 
 export const testimonials = [
   {

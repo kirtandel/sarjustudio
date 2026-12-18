@@ -35,18 +35,18 @@ export default function ThemeToggle() {
       onClick={() => setTheme(isLight ? "dark" : "light")}
       aria-label={isLight ? "Switch to dark mode" : "Switch to light mode"}
       title={isLight ? "Switch to dark mode" : "Switch to light mode"}
-      className="relative inline-flex h-9 w-[70px] items-center rounded-full border border-white/15 bg-white/[0.06] p-1 transition-colors duration-300 hover:border-[#FF2D95]/50"
+      className="relative inline-flex h-7 w-[50px] items-center rounded-full border border-white/15 bg-white/[0.06] p-0.5 transition-colors duration-300 hover:border-brand-rec/50"
     >
       {/* faint target icons on the empty side */}
-      <span className="pointer-events-none absolute left-2 grid place-items-center">
+      <span className="pointer-events-none absolute left-1.5 grid place-items-center">
         <Moon
-          size={15}
+          size={11}
           className={`transition-opacity duration-300 ${isLight ? "opacity-40" : "opacity-0"}`}
         />
       </span>
-      <span className="pointer-events-none absolute right-2 grid place-items-center">
+      <span className="pointer-events-none absolute right-1.5 grid place-items-center">
         <Sun
-          size={15}
+          size={11}
           className={`transition-opacity duration-300 ${isLight ? "opacity-0" : "opacity-40"}`}
         />
       </span>
@@ -54,18 +54,18 @@ export default function ThemeToggle() {
       {/* sliding knob */}
       <motion.span
         initial={false}
-        animate={{ x: isLight ? 34 : 0 }}
+        animate={{ x: isLight ? 22 : 0 }}
         transition={{ type: "spring", stiffness: 500, damping: 30 }}
-        className={`relative z-10 grid h-7 w-7 place-items-center rounded-full shadow-lg ${
+        className={`relative z-10 grid h-5 w-5 place-items-center rounded-full shadow-lg ${
           isLight
-            ? "bg-gradient-to-br from-[#FFB347] to-[#FF6B1A] shadow-[#FF6B1A]/40"
-            : "bg-gradient-to-br from-[#FF2D95] to-[#7C3AED] shadow-[#FF2D95]/40"
+            ? "bg-gradient-to-br from-[#FFB347] to-[#FF8A3D] shadow-[#FF8A3D]/40"
+            : "bg-gradient-to-br from-[#7C5CFF] to-[#C084FC] shadow-[#7C5CFF]/40"
         }`}
       >
         {/* glow */}
         <span
           className={`absolute inset-0 rounded-full blur-md opacity-60 ${
-            isLight ? "bg-[#FF6B1A]" : "bg-[#FF2D95]"
+            isLight ? "bg-[#FF8A3D]" : "bg-[#7C5CFF]"
           }`}
         />
         <AnimatePresence mode="wait" initial={false}>
@@ -78,7 +78,7 @@ export default function ThemeToggle() {
               transition={{ duration: 0.25 }}
               className="relative"
             >
-              <Sun size={15} className="text-white" />
+              <Sun size={11} className="text-white" />
             </motion.span>
           ) : (
             <motion.span
@@ -89,7 +89,7 @@ export default function ThemeToggle() {
               transition={{ duration: 0.25 }}
               className="relative"
             >
-              <Moon size={15} className="text-white" />
+              <Moon size={11} className="text-white" />
             </motion.span>
           )}
         </AnimatePresence>

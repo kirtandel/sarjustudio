@@ -1,274 +1,475 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { useParams, Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { ArrowLeft, X } from "lucide-react";
-import { projects, categories } from "../data/mock";
-
-const workDetails = {
-  "Pre-Wedding": {
-    title: "Pre-Wedding Films",
-    subtitle: "Romantic Indian Pre-Wedding Photography",
-    description: "Capturing beautiful moments before the big day. Traditional and contemporary Indian pre-wedding shoots with romantic couple portraits, candid moments, and cultural celebrations.",
-    color: "#FF2D95",
-    images: []
-  },
-  "Graphic Design": {
-    title: "Graphic Design",
-    subtitle: "Creative Visual Design Solutions",
-    description: "Professional graphic design including posters, banners, advertisements, logos, and brand identity materials for Indian businesses and events.",
-    color: "#FF6B1A",
-    images: []
-  },
-  "Events": {
-    title: "Event Shoots",
-    subtitle: "Memorable Event Photography",
-    description: "Capturing special moments from birthdays, car deliveries, festivals, house warming ceremonies, and other celebrations across India.",
-    color: "#10B981",
-    images: []
-  },
-  "Website Design": {
-    title: "Website Design",
-    subtitle: "Modern Web Design Solutions",
-    description: "Beautiful and functional website designs for cafes, hotels, shops, gyms, and other businesses with Indian aesthetics and modern UI/UX.",
-    color: "#06B6D4",
-    images: []
-  },
-  "Drone Service": {
-    title: "Drone Services",
-    subtitle: "Aerial Photography & Videography",
-    description: "Stunning aerial shots using certified drone services for real estate, events, landscapes, and industrial projects across India.",
-    color: "#8B5CF6",
-    images: []
-  },
-  "Product Shoot": {
-    title: "Product Shoots",
-    subtitle: "Professional Product Photography",
-    description: "High-quality product photography for cosmetics, food, dishes, accessories, equipment, and various products with studio lighting and creative setups.",
-    color: "#EF4444",
-    images: []
-  },
-  "Commercial": {
-    title: "Commercial Shoots",
-    subtitle: "Commercial Photography & Videography",
-    description: "Professional commercial photography for cafe interiors, houses, offices, interior design projects, and business spaces across India.",
-    color: "#F59E0B",
-    images: []
-  },
-  "Branding": {
-    title: "AI Services",
-    subtitle: "AI-Powered Creative Solutions",
-    description: "Cutting-edge AI-generated images, AI-enhanced designs, and artificial intelligence services for modern creative projects.",
-    color: "#7C3AED",
-    images: []
-  },
-};
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Image as ImageIcon,
+  Film,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  RefreshCw,
+  Maximize2,
+} from "lucide-react";
+import { projects, workDetails } from "../data/mock";
+import {
+  CLOUDINARY_IMAGE_ENDPOINTS,
+  fetchCategoryMedia,
+} from "../services/cloudinary";
+import { Reveal, CharReveal, EASE } from "../components/motion/Reveal";
+import FluxLines from "../components/backgrounds/FluxLines";
+import FloatingLines from "../components/backgrounds/FloatingLines";
+import useIsLightMode from "../hooks/useIsLightMode";
 
 export default function WorkDetail() {
-  const { category } = useParams();
-  const [selectedImage, setSelectedImage] = useState(null);
-  const [loadedImages, setLoadedImages] = useState(new Set());
-  const [aiImages, setAiImages] = useState([]);
-  const [aiVideos, setAiVideos] = useState([]);
-  const [viewMode, setViewMode] = useState('images'); // 'images' or 'videos'
-  
+  const isLight = useIsLightMode();
+  const { category: rawCategory } = useParams();
+  const category = rawCategory ? decodeURIComponent(rawCategory) : "";
   const workDetail = workDetails[category];
 
-  const apiEndpoints = {
-    "Branding": "aiimg.json",
-    "Commercial": "commercialimg.json", 
-    "Drone Service": "droneimg.json",
-    "Events": "eventsimg.json",
-    "Graphic Design": "graphicsimg.json",
-    "Pre-Wedding": "preweddingimg.json",
-    "Product Shoot": "productsimg.json",
-    "Website Design": "websiteimg.json"
-  };
+  const [images, setImages] = useState([]);
+  const [videos, setVideos] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [viewMode, setViewMode] = useState("images");
+  const [loadedIds, setLoadedIds] = useState(() => new Set());
+  const [lightboxIdx, setLightboxIdx] = useState(null);
 
-  const videoEndpoints = {
-    "Commercial": "commercialvideo.json"
-  };
+  const loadMedia = useCallback(() => {
+    if (!category || !workDetail) {
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
+    setError(null);
+    setViewMode("images");
+    setLightboxIdx(null);
+
+    fetchCategoryMedia(category).then((res) => {
+      setImages(res.images || []);
+      setVideos(res.videos || []);
+      setError(res.error && res.images.length === 0 && res.videos.length === 0 ? res.error : null);
+      setLoading(false);
+    });
+  }, [category, workDetail]);
 
   useEffect(() => {
-    // Fetch images
-    if (apiEndpoints[category]) {
-      fetch(`https://res.cloudinary.com/dmw97yicm/image/list/${apiEndpoints[category]}`)
-        .then(response => response.json())
-        .then(data => {
-          const images = data.resources.map(img => 
-            `https://res.cloudinary.com/dmw97yicm/image/upload/q_auto,f_auto/${img.public_id}.${img.format}`
-          );
-          setAiImages(images);
-        })
-        .catch(error => console.error(`Error fetching ${category} images:`, error));
-    }
+    loadMedia();
+  }, [loadMedia]);
 
-    // Fetch videos for commercial category
-    if (videoEndpoints[category]) {
-      fetch(`https://res.cloudinary.com/dmw97yicm/video/list/${videoEndpoints[category]}`)
-        .then(response => response.json())
-        .then(data => {
-          const videos = data.resources.map(vid => 
-            `https://res.cloudinary.com/dmw97yicm/video/upload/q_auto,f_auto/${vid.public_id}.${vid.format}`
-          );
-          setAiVideos(videos);
-        })
-        .catch(error => console.error(`Error fetching ${category} videos:`, error));
-    }
-  }, [category]);
+  // Keyboard navigation inside lightbox
+  useEffect(() => {
+    if (lightboxIdx === null) return;
+    const activeList = category === "Commercial" && viewMode === "videos" ? videos : images;
 
-    
+    const onKey = (e) => {
+      if (e.key === "Escape") setLightboxIdx(null);
+      if (e.key === "ArrowRight") setLightboxIdx((i) => (i + 1) % activeList.length);
+      if (e.key === "ArrowLeft")
+        setLightboxIdx((i) => (i - 1 + activeList.length) % activeList.length);
+    };
+    window.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    window.__lenis?.stop?.();
+
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+      window.__lenis?.start?.();
+    };
+  }, [lightboxIdx, category, viewMode, images, videos]);
+
   if (!workDetail) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <main className="grid min-h-screen place-items-center px-6 pt-24">
         <div className="text-center">
-          <h1 className="text-4xl font-bold text-white mb-4">Work not found</h1>
-          <Link to="/work" className="btn-neon">Back to Work</Link>
+          <div className="eyebrow text-brand-rec">404 // Archive Not Found</div>
+          <h1 className="mt-4 font-display text-4xl font-bold md:text-6xl">Work not found</h1>
+          <p className="mt-4 text-sm text-white/60">That category doesn&apos;t exist (yet).</p>
+          <Link to="/work" className="btn-cinema mt-8">
+            <ArrowLeft size={16} /> Back to Work
+          </Link>
         </div>
-      </div>
+      </main>
     );
   }
 
+  const currentIdx = projects.findIndex((p) => p.category === category);
+  const nextProject = projects[(currentIdx + 1) % projects.length];
+  const prevProject = projects[(currentIdx - 1 + projects.length) % projects.length];
+
+  const mediaList = category === "Commercial" && viewMode === "videos" ? videos : images;
+  const hasEndpoint = Boolean(CLOUDINARY_IMAGE_ENDPOINTS[category]);
+  const showGallery = hasEndpoint && mediaList.length > 0;
+
   return (
-    <main className=" min-h-screen bg-base">
-      {/* HERO SECTION */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 radial-glow" />
-        <div className="relative max-w-[1400px] mx-auto px-5 md:px-10 pt-20">
+    <main className="min-h-screen overflow-x-clip pt-20 md:pt-24">
+      {/* ============================================================
+          HEADER
+      ============================================================ */}
+      <section className="relative overflow-hidden pb-12">
+        <div className="pointer-events-none absolute inset-0">
+          <FluxLines
+            colors={[workDetail.color, "#FF3B1D", "#7C5CFF"]}
+            speed={0.45}
+            scale={1.6}
+            glow={1.75}
+            rimWidth={0.22}
+            lineWidth={1}
+            flowDirection="down"
+            lightMode={isLight}
+            mixBlendMode={isLight ? "normal" : "screen"}
+            opacity={isLight ? 0.24 : 0.42}
+            mouseInteraction
+            clickSwirl
+          />
+        </div>
+
+        <div className="mx-auto max-w-[1440px] px-5 md:px-10 relative z-10">
           <Link
             to="/work"
-            className="inline-flex items-center gap-2 text-sm font-grotesk text-white/60 hover:text-[#FF2D95] transition-colors mb-6"
+            className="group inline-flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.22em] text-white/60 transition-colors hover:text-brand-rec"
           >
-            <ArrowLeft size={16} /> Back to Work
+            <ArrowLeft size={14} className="transition-transform group-hover:-translate-x-1" />
+            Back to Archive
           </Link>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center"
-          >
-            <h1 className="font-display text-5xl md:text-7xl font-bold text-white leading-none">
-              {workDetail.title}
-            </h1>
-          </motion.div>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3 font-mono-tech text-[11px] uppercase tracking-[0.24em] text-white/55">
+            <span className="h-2 w-2 rounded-full" style={{ background: workDetail.color }} />
+            <span>{workDetail.discipline}</span>
+            <span>·</span>
+            <span>{category}</span>
+          </div>
+
+          <h1 className="mt-4 max-w-5xl font-display text-[clamp(38px,7.8vw,122px)] font-extrabold uppercase leading-[0.89] tracking-tight">
+            <CharReveal text={workDetail.title} immediate />
+          </h1>
+
+          <div className="mt-7 grid items-end gap-8 border-b border-white/10 pb-8 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="font-grotesk text-lg font-medium text-white/85 md:text-xl">
+                {workDetail.subtitle}
+              </p>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/60 md:text-base">
+                {workDetail.description}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 lg:col-span-5 lg:justify-end">
+              {!loading && images.length > 0 && (
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-base-2 px-3.5 py-1.5 font-mono-tech text-[11px] uppercase tracking-[0.18em] text-white/75">
+                  <ImageIcon size={13} className="text-brand-rec" /> {images.length} Stills
+                </span>
+              )}
+              {!loading && videos.length > 0 && (
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-base-2 px-3.5 py-1.5 font-mono-tech text-[11px] uppercase tracking-[0.18em] text-white/75">
+                  <Film size={13} className="text-brand-1" /> {videos.length} Films
+                </span>
+              )}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* GALLERY SECTION */}
-      <section className="max--[1400px] mx-auto px-5 md:px-10 mt-10">
-        {/* Toggle Buttons - Only show for Commercial category */}
+      {/* ============================================================
+          GALLERY & COMMERCIAL MEDIA SWITCHER
+      ============================================================ */}
+      <section className="mx-auto max-w-[1440px] px-5 pb-20 md:px-10">
         {category === "Commercial" && (
-          <div className="flex justify-center mb-0">
-            <div className="inline-flex rounded-lg border border-white/20 bg-black/40 backdrop-blur-sm p-1 keep-dark">
-              <button
-                onClick={() => setViewMode('images')}
-                className={`px-6 py-2 rounded-md text-sm font-medium transition-all duration-300 ${
-                  viewMode === 'images'
-                    ? 'bg-[#FF2D95] text-white shadow-lg shadow-[#FF2D95]/30'
-                    : 'text-gray-400 hover:text-white hover:bg-white/10'
-                }`}
-              >
-                Images
-              </button>
-              <button
-                onClick={() => setViewMode('videos')}
-                className={`px-6 py-2 rounded-md text-sm font-medium transition-all duration-300 ${
-                  viewMode === 'videos'
-                    ? 'bg-[#FF2D95] text-white shadow-lg shadow-[#FF2D95]/30'
-                    : 'text-gray-400 hover:text-white hover:bg-white/10'
-                }`}
-              >
-                Videos
-              </button>
+          <div className="mb-10 flex justify-center">
+            <div className="inline-flex rounded-full border border-white/15 bg-base-2 p-1">
+              {[
+                { key: "images", label: `Images (${images.length})`, Icon: ImageIcon },
+                { key: "videos", label: `Videos (${videos.length})`, Icon: Film },
+              ].map((tab) => {
+                const active = viewMode === tab.key;
+                return (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    onClick={() => setViewMode(tab.key)}
+                    className={`relative inline-flex items-center gap-2 rounded-full px-6 py-2.5 font-mono-tech text-[11px] uppercase tracking-[0.2em] transition-colors ${
+                      active ? "text-white" : "text-white/55 hover:text-white"
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="detail-toggle"
+                        className="absolute inset-0 rounded-full bg-brand-rec"
+                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      />
+                    )}
+                    <span className="relative z-10 inline-flex items-center gap-2">
+                      <tab.Icon size={14} /> {tab.label}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         )}
 
-        {/* Gallery Masonry */}
-        <div className="columns-1 max-[643px]:columns-2 sm:columns-2 lg:columns-3 xl:columns-6 space-y-2">
-          {category === "Commercial" ? (
-            // Commercial category - show images or videos based on viewMode
-            (viewMode === 'images' ? aiImages : aiVideos).map((media, index) => (
-              <motion.div
-                key={viewMode === 'images' ? `img-${index}` : `vid-${index}`}
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.05 }}
-                className="group relative overflow-hidden break-inside-avoid"
-              >
-                {viewMode === 'images' ? (
-                  // Render image
-                  <img
-                    src={media}
-                    alt={`${workDetail.title} ${index + 1}`}
-                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
-                    onContextMenu={(e) => e.preventDefault()}
-                    draggable="false"
-                  />
-                ) : (
-                  // Render video
-                  <video
-                    key={`video-${index}`}
-                    src={media}
-                    alt={`${workDetail.title} video ${index + 1}`}
-                    className="w-full h-full object-contain cursor-pointer rounded-xl"
-                    style={{ 
-                      border: 'none',
-                      outline: 'none'
-                    }}
-                    onContextMenu={(e) => e.preventDefault()}
-                    controls
-                    muted={false}
-                    playsInline
-                    preload="metadata"
-                    onPlay={(e) => {
-                      // Pause all other videos when this one starts playing
-                      const videos = document.querySelectorAll('video');
-                      videos.forEach(video => {
-                        if (video !== e.target && !video.paused) {
-                          video.pause();
-                        }
-                      });
-                    }}
-                  />
-                )}
-              </motion.div>
-            ))
-          ) : (
-            // Other categories - show only images
-            (apiEndpoints[category] ? aiImages : workDetail.images).map((image, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.05 }}
-                className="group relative overflow-hidden break-inside-avoid"
-              >
-                <div className="relative w-full">
-                  {!loadedImages.has(image) && (
-                    <div className="absolute inset-0 bg-base-2 animate-pulse flex items-center justify-center">
-                      <div className="w-8 h-8 border-2 border-white/20 rounded-lg border-t-transparent animate-spin"></div>
+        {/* Loading State */}
+        {loading && (
+          <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
+            {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+              <div
+                key={i}
+                className="mb-4 animate-pulse rounded-2xl border border-white/10 bg-base-2"
+                style={{ height: `${210 + (i % 3) * 85}px` }}
+              />
+            ))}
+          </div>
+        )}
+
+        {/* Error State */}
+        {!loading && error && (
+          <div className="grid place-items-center rounded-3xl border border-white/10 card-surface py-20 text-center">
+            <p className="font-display text-2xl font-bold">Could not load Cloudinary feed</p>
+            <p className="mt-2 max-w-md text-sm text-white/60">
+              Please check your connection and try fetching the {workDetail.title} archive again.
+            </p>
+            <button type="button" onClick={loadMedia} className="btn-cinema mt-6">
+              <RefreshCw size={15} /> Retry fetch
+            </button>
+          </div>
+        )}
+
+        {/* Empty State */}
+        {!loading && !error && !showGallery && (
+          <div className="grid place-items-center rounded-3xl border border-white/10 card-surface py-20 text-center">
+            <ImageIcon size={28} className="text-white/35" />
+            <p className="mt-4 font-display text-2xl font-bold">Gallery coming soon</p>
+            <p className="mt-2 max-w-md text-sm text-white/55">
+              New work is being uploaded for {workDetail.title}. Reach out and I&apos;ll share the
+              latest privately.
+            </p>
+            <Link to="/contact" className="btn-cinema mt-6">
+              Get in touch <ArrowUpRight size={16} />
+            </Link>
+          </div>
+        )}
+
+        {/* Masonry Media Grid (zero-CLS via real Cloudinary dimensions) */}
+        {!loading && !error && showGallery && (
+          <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
+            <AnimatePresence mode="popLayout">
+              {mediaList.map((item, index) => (
+                <motion.div
+                  key={`${viewMode}-${item.id}`}
+                  layout
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.45, delay: Math.min(index * 0.03, 0.35), ease: EASE }}
+                  className="group relative mb-4 break-inside-avoid overflow-hidden rounded-2xl border border-white/10 bg-base-2"
+                >
+                  {viewMode === "images" ? (
+                    <button
+                      type="button"
+                      onClick={() => setLightboxIdx(index)}
+                      data-cursor="ZOOM"
+                      className="relative block w-full text-left"
+                      style={{ aspectRatio: `${item.width} / ${item.height}` }}
+                    >
+                      {!loadedIds.has(item.id) && (
+                        <div className="absolute inset-0 animate-pulse bg-base-2" />
+                      )}
+                      <img
+                        src={item.thumbUrl}
+                        alt={`${workDetail.title} ${index + 1}`}
+                        className={`h-full w-full object-cover transition-all duration-700 group-hover:scale-[1.04] ${
+                          loadedIds.has(item.id) ? "opacity-100" : "opacity-0"
+                        }`}
+                        loading="lazy"
+                        onLoad={() => setLoadedIds((prev) => new Set(prev).add(item.id))}
+                        onContextMenu={(e) => e.preventDefault()}
+                        draggable="false"
+                      />
+                      <div className="pointer-events-none absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/65 via-transparent to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100 keep-dark">
+                        <span className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-white/80">
+                          {String(index + 1).padStart(2, "0")} // {item.width}×{item.height}
+                        </span>
+                        <span className="grid h-8 w-8 place-items-center rounded-full bg-white/15 text-white backdrop-blur-md">
+                          <Maximize2 size={14} />
+                        </span>
+                      </div>
+                    </button>
+                  ) : (
+                    <div className="relative bg-black">
+                      <video
+                        src={item.url}
+                        poster={item.posterUrl}
+                        className="w-full"
+                        style={{ aspectRatio: `${item.width} / ${item.height}` }}
+                        onContextMenu={(e) => e.preventDefault()}
+                        controls
+                        playsInline
+                        preload="metadata"
+                        onPlay={(e) => {
+                          document.querySelectorAll("video").forEach((v) => {
+                            if (v !== e.target && !v.paused) v.pause();
+                          });
+                        }}
+                      />
                     </div>
                   )}
-                  <img
-                    src={image}
-                    alt={`${workDetail.title} ${index + 1}`}
-                    className={`w-full h-auto object-contain group-hover:scale-105 transition-transform duration-500 ${
-                      loadedImages.has(image) ? 'opacity-100' : 'opacity-0'
-                    }`}
-                    loading="lazy"
-                    onLoad={() => setLoadedImages(prev => new Set(prev).add(image))}
-                    onContextMenu={(e) => e.preventDefault()}
-                    draggable="false"
-                  />
-                </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                </div>
-              </motion.div>
-            ))
-          )}
-        </div>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </div>
+        )}
       </section>
 
-          </main>
+      {/* ============================================================
+          NEXT / PREVIOUS ARCHIVE SWITCHER
+      ============================================================ */}
+      <section className="mx-auto max-w-[1440px] border-t border-white/10 px-5 py-16 md:px-10">
+        <div className="grid gap-6 md:grid-cols-2">
+          <Link
+            to={`/work/${encodeURIComponent(prevProject.category)}`}
+            data-cursor="PREV"
+            className="group flex items-center justify-between rounded-2xl border border-white/10 bg-base-2 p-6 transition-colors hover:border-brand-rec/60"
+          >
+            <div>
+              <div className="eyebrow flex items-center gap-2 text-white/45">
+                <ArrowLeft size={12} /> Previous Archive
+              </div>
+              <div className="mt-2 font-display text-2xl font-bold tracking-tight">
+                {prevProject.title}
+              </div>
+            </div>
+            <img
+              src={prevProject.poster}
+              alt={prevProject.title}
+              className="h-16 w-20 rounded-xl object-cover opacity-75 transition-opacity group-hover:opacity-100"
+            />
+          </Link>
+
+          <Link
+            to={`/work/${encodeURIComponent(nextProject.category)}`}
+            data-cursor="NEXT"
+            className="group flex items-center justify-between rounded-2xl border border-white/10 bg-base-2 p-6 transition-colors hover:border-brand-rec/60"
+          >
+            <img
+              src={nextProject.poster}
+              alt={nextProject.title}
+              className="h-16 w-20 rounded-xl object-cover opacity-75 transition-opacity group-hover:opacity-100"
+            />
+            <div className="text-right">
+              <div className="eyebrow flex items-center justify-end gap-2 text-white/45">
+                Next Archive <ArrowRight size={12} />
+              </div>
+              <div className="mt-2 font-display text-2xl font-bold tracking-tight">
+                {nextProject.title}
+              </div>
+            </div>
+          </Link>
+        </div>
+
+        <Reveal className="mt-10">
+          <div className="relative overflow-hidden flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-white/10 card-featured p-8 md:p-12">
+            <div className="pointer-events-none absolute inset-0">
+              <FloatingLines
+                linesGradient={[workDetail.color, "#FF3B1D", "#C084FC"]}
+                enabledWaves={["top", "middle", "bottom"]}
+                lineCount={[5, 6, 5]}
+                lineDistance={[6, 5, 6]}
+                lineWidth={1.4}
+                glow={1.5}
+                brightness={1.3}
+                topWavePosition={{ x: 6, y: 0.35, rotate: -0.18 }}
+                middleWavePosition={{ x: 3, y: 0, rotate: 0.12 }}
+                bottomWavePosition={{ x: 1.5, y: -0.35, rotate: -0.22 }}
+                bendStrength={-0.45}
+                lightMode={isLight}
+                mixBlendMode="normal"
+                opacity={isLight ? 0.3 : 0.65}
+                interactive
+                clickSwirl
+              />
+            </div>
+            <h3 className="relative z-10 font-display text-3xl font-bold tracking-tight md:text-4xl">
+              Want something like <span className="italic-accent grad-text font-normal">{workDetail.title}?</span>
+            </h3>
+            <Link to={`/contact?service=${encodeURIComponent(workDetail.title)}`} className="btn-cinema relative z-10">
+              Book this style <ArrowUpRight size={16} />
+            </Link>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* ============================================================
+          FULLSCREEN LIGHTBOX VIEWER
+      ============================================================ */}
+      <AnimatePresence>
+        {lightboxIdx !== null && images[lightboxIdx] && (
+          <motion.div
+            key="lightbox"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setLightboxIdx(null)}
+            className="fixed inset-0 z-[100] flex flex-col justify-between bg-black/95 p-4 text-white backdrop-blur-xl md:p-8 keep-dark"
+          >
+            <div className="flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-[0.22em]">
+              <span>
+                {workDetail.title} // {String(lightboxIdx + 1).padStart(2, "0")} of{" "}
+                {String(images.length).padStart(2, "0")}
+              </span>
+              <button
+                type="button"
+                onClick={() => setLightboxIdx(null)}
+                aria-label="Close lightbox"
+                className="grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/5 hover:border-brand-rec"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div
+              className="relative my-auto flex max-h-[80vh] items-center justify-center"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={() => setLightboxIdx((i) => (i - 1 + images.length) % images.length)}
+                aria-label="Previous image"
+                className="absolute left-1 z-10 grid h-11 w-11 place-items-center rounded-full border border-white/20 bg-black/60 backdrop-blur hover:border-brand-rec md:left-4"
+              >
+                <ChevronLeft size={20} />
+              </button>
+
+              <motion.img
+                key={images[lightboxIdx].url}
+                src={images[lightboxIdx].url}
+                alt={`${workDetail.title} full view ${lightboxIdx + 1}`}
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.25 }}
+                onContextMenu={(e) => e.preventDefault()}
+                draggable="false"
+                className="max-h-[78vh] max-w-full rounded-xl object-contain"
+              />
+
+              <button
+                type="button"
+                onClick={() => setLightboxIdx((i) => (i + 1) % images.length)}
+                aria-label="Next image"
+                className="absolute right-1 z-10 grid h-11 w-11 place-items-center rounded-full border border-white/20 bg-black/60 backdrop-blur hover:border-brand-rec md:right-4"
+              >
+                <ChevronRight size={20} />
+              </button>
+            </div>
+
+            <div className="text-center font-mono-tech text-[10px] uppercase tracking-[0.22em] text-white/45">
+              Use arrow keys to navigate · Esc to close
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </main>
   );
 }
