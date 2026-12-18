@@ -27,7 +27,7 @@ export function serviceLabel(item) {
  */
 export default function ServicesGallery({
   className = "",
-  columns = "lg:grid-cols-3",
+  gridClassName = "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3",
   skeletonCount = 3,
 }) {
   const [gallery, setGallery] = useState([]);
@@ -47,7 +47,7 @@ export default function ServicesGallery({
 
   return (
     <div
-      className={`grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 ${columns} ${className}`}
+      className={`grid gap-6 md:gap-8 ${gridClassName} ${className}`}
     >
       {!loaded &&
         Array.from({ length: skeletonCount }).map((_, i) => (

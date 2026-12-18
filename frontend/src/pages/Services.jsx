@@ -86,7 +86,10 @@ export default function Services() {
           </h2>
         </div>
 
-        <ServicesGallery className="mt-14" />
+        <ServicesGallery
+          className="mt-14"
+          gridClassName="grid-cols-2 lg:grid-cols-5"
+        />
       </section>
 
       {/* ============================================================
