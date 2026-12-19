@@ -146,9 +146,6 @@ export default function Services() {
                 <Link to="/contact" className="btn-cinema">
                   Start a brief <ArrowUpRight size={15} />
                 </Link>
-                <Link to="/work" className="btn-ghost">
-                  Explore archive
-                </Link>
               </div>
             </div>
           </div>

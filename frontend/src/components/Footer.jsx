@@ -1,11 +1,12 @@
 import React from "react";
-import { Link } from "react-router-dom";
-import { ArrowUp, ArrowUpRight, Mail, Phone, MapPin, MessageCircle } from "lucide-react";
-import { profile, socials } from "../data/mock";
+import { Link, useLocation } from "react-router-dom";
+import { ArrowUp, ArrowUpRight, Mail, Phone, MapPin } from "lucide-react";
+import { profile } from "../data/mock";
 import Marquee from "./motion/Marquee";
 import Magnetic from "./motion/Magnetic";
 import { Reveal } from "./motion/Reveal";
 import FloatingLines from "./backgrounds/FloatingLines";
+import FluxLines from "./backgrounds/FluxLines";
 import useIsLightMode from "../hooks/useIsLightMode";
 
 const navLinks = [
@@ -18,14 +19,12 @@ const navLinks = [
 
 export default function Footer() {
   const isLight = useIsLightMode();
+  const location = useLocation();
+  const showCta = location.pathname !== "/contact";
   const toTop = () => {
     if (window.__lenis) window.__lenis.scrollTo(0, { duration: 1.3 });
     else window.scrollTo({ top: 0, behavior: "smooth" });
   };
-
-  const waHref = `https://wa.me/${profile.whatsappFull.replace(/\D/g, "")}?text=${encodeURIComponent(
-    "Hi Sarju Studio! I'd love to discuss a project with you."
-  )}`;
 
   return (
     <footer className="relative overflow-hidden border-t border-white/10 bg-base-2">
@@ -50,8 +49,9 @@ export default function Footer() {
         />
       </div>
 
-      {/* Giant Final Call-To-Action Strip */}
-      <div className="container-x relative z-10 pt-20 pb-14 md:pt-28 md:pb-20">
+      {/* Giant Final Call-To-Action Strip (hidden on the Contact page) */}
+      {showCta && (
+        <div className="container-x relative z-10 pt-20 pb-14 md:pt-28 md:pb-20">
         <Reveal>
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
             <span className="eyebrow flex items-center gap-2.5 text-white/55">
@@ -77,107 +77,88 @@ export default function Footer() {
                   Brief a project <ArrowUpRight size={16} />
                 </Link>
               </Magnetic>
-              <a
-                href={waHref}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-ghost btn-ghost-whatsapp"
-                data-cursor="CHAT"
-              >
-                WhatsApp
-              </a>
             </div>
           </div>
         </Reveal>
-      </div>
+        </div>
+      )}
 
       {/* Studio Info Grid */}
       <div className="container-x relative z-10 border-t border-white/10 py-14">
-        <div className="grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <div className="flex items-center gap-3">
-              <img src="/slogo.png" alt="Sarju Studio" className="h-10 w-10 object-contain" />
-              <div>
-                <div className="font-display text-xl font-bold tracking-tight">SARJU STUDIO</div>
-                <div className="eyebrow text-white/45">Digital Creation Studio</div>
-              </div>
+        {/* Logo row */}
+        <div className="flex flex-wrap items-center justify-between gap-6">
+          <div className="flex items-center gap-3">
+            <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#0d0d12] ring-1 ring-white/10">
+              <img src="/slogo.png" alt="Sarju Studio" className="h-7 w-7 object-contain" />
+            </span>
+            <div>
+              <div className="font-display text-xl font-bold tracking-tight">SARJU STUDIO</div>
+              <div className="eyebrow text-white/45">Digital Creation Studio</div>
             </div>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/60">{profile.intro}</p>
-            <button
-              type="button"
-              onClick={toTop}
-              className="mt-6 inline-flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.24em] text-white/55 transition-colors hover:text-brand-rec"
+          </div>
+          <button
+            type="button"
+            onClick={toTop}
+            className="inline-flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.24em] text-white/55 transition-colors hover:text-brand-rec"
+          >
+            <ArrowUp size={14} /> Back to top
+          </button>
+        </div>
+
+        {/* Directory — single horizontal row */}
+        <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-white/10 pt-6">
+          <span className="eyebrow text-white/40">Directory</span>
+          {navLinks.map((x) => (
+            <Link
+              key={x.to}
+              to={x.to}
+              className="font-grotesk text-sm text-white/75 transition-colors hover:text-brand-rec"
             >
-              <ArrowUp size={14} /> Back to top
-            </button>
-          </div>
+              {x.label}
+            </Link>
+          ))}
+        </div>
 
-          <div className="md:col-span-3">
-            <div className="eyebrow text-white/40">Directory</div>
-            <ul className="mt-4 space-y-2.5">
-              {navLinks.map((x) => (
-                <li key={x.to}>
-                  <Link
-                    to={x.to}
-                    className="font-grotesk text-sm text-white/75 transition-colors hover:text-brand-rec"
-                  >
-                    {x.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="md:col-span-4">
-            <div className="eyebrow text-white/40">Direct Contact</div>
-            <ul className="mt-4 space-y-3 text-sm text-white/75">
-              <li className="flex items-center gap-3">
-                <Mail size={15} className="shrink-0 text-brand-rec" />
-                <a href={`mailto:${profile.email}`} className="break-all transition-colors hover:text-white">
-                  {profile.email}
-                </a>
-              </li>
-              <li className="flex items-center gap-3">
-                <Phone size={15} className="shrink-0 text-brand-1" />
-                <a href={`tel:${profile.whatsappFull}`} className="transition-colors hover:text-white">
-                  {profile.phone}
-                </a>
-              </li>
-              <li className="flex items-center gap-3">
-                <MapPin size={15} className="shrink-0 text-[#25D366]" />
-                <span>{profile.location}</span>
-              </li>
-            </ul>
-
-            <div className="mt-5 flex flex-wrap gap-2">
-              {socials.slice(0, 3).map((s) => (
-                <a
-                  key={s.handle}
-                  href={s.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-full border border-white/10 px-3 py-1 font-mono-tech text-[10px] text-white/60 transition-colors hover:border-brand-rec hover:text-white"
-                >
-                  {s.handle}
-                </a>
-              ))}
-              <a
-                href={waHref}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="WhatsApp"
-                className="inline-flex items-center gap-1 rounded-full border border-[#25D366]/40 px-3 py-1 font-mono-tech text-[10px] text-[#25D366] transition-colors hover:bg-[#25D366]/10"
-              >
-                <MessageCircle size={11} /> WhatsApp
-              </a>
-            </div>
-          </div>
+        {/* Direct Contact — single horizontal row */}
+        <div className="mt-4 flex flex-wrap items-center gap-x-7 gap-y-3">
+          <span className="eyebrow text-white/40">Direct Contact</span>
+          <a
+            href={`mailto:${profile.email}`}
+            className="inline-flex items-center gap-2 text-sm text-white/75 transition-colors hover:text-white"
+          >
+            <Mail size={15} className="text-brand-rec" /> {profile.email}
+          </a>
+          <a
+            href={`tel:${profile.whatsappFull}`}
+            className="inline-flex items-center gap-2 text-sm text-white/75 transition-colors hover:text-white"
+          >
+            <Phone size={15} className="text-brand-1" /> {profile.phone}
+          </a>
+          <span className="inline-flex items-center gap-2 text-sm text-white/75">
+            <MapPin size={15} className="text-[#25D366]" /> {profile.location}
+          </span>
         </div>
       </div>
 
-      {/* Kinetic Wordmark Marquee */}
-      <div className="relative z-10 border-t border-white/10">
-        <Marquee speed={36} className="py-5 mask-fade-x">
+      {/* Kinetic Wordmark Marquee — with motion background */}
+      <div className="relative z-10 overflow-hidden border-t border-white/10">
+        <div className="pointer-events-none absolute inset-0">
+          <FluxLines
+            colors={["#FF3B1D", "#7C5CFF", "#C084FC"]}
+            speed={0.42}
+            scale={1.55}
+            glow={1.7}
+            rimWidth={0.2}
+            lineWidth={1}
+            flowDirection="right"
+            lightMode={isLight}
+            mixBlendMode={isLight ? "normal" : "screen"}
+            opacity={isLight ? 0.22 : 0.4}
+            mouseInteraction
+            clickSwirl
+          />
+        </div>
+        <Marquee speed={36} className="relative z-10 py-5 mask-fade-x">
           {Array.from({ length: 4 }).map((_, i) => (
             <span
               key={i}

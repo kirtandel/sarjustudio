@@ -6,10 +6,8 @@ const CLOUD_NAME = "dmw97yicm";
 export const CLOUDINARY_IMAGE_ENDPOINTS = {
   Branding: "aiimg.json",
   Commercial: "commercialimg.json",
-  "Drone Service": "droneimg.json",
   Events: "eventsimg.json",
   "Graphic Design": "graphicsimg.json",
-  "Pre-Wedding": "preweddingimg.json",
   "Product Shoot": "productsimg.json",
   "Website Design": "websiteimg.json",
 };

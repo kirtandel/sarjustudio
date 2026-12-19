@@ -1,8 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Instagram, Aperture } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
+import FluxLines from "./backgrounds/FluxLines";
+import useIsLightMode from "../hooks/useIsLightMode";
 import { profile, socials } from "../data/mock";
 
 const navItems = [
@@ -17,7 +19,20 @@ export default function StudioNav() {
   const [open, setOpen] = useState(false);
   const [hoveredIdx, setHoveredIdx] = useState(0);
   const [hoverMenu, setHoverMenu] = useState(false);
+  const [wordVw, setWordVw] = useState(22);
+  const [isMobile, setIsMobile] = useState(false);
+  const measureRef = useRef(null);
   const location = useLocation();
+  const isLight = useIsLightMode();
+  const mobileLight = isMobile && isLight;
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const onChange = () => setIsMobile(mq.matches);
+    onChange();
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   useEffect(() => {
     setOpen(false);
@@ -68,6 +83,30 @@ export default function StudioNav() {
     };
   }, []);
 
+  const activeItem = navItems[hoveredIdx] || navItems[0];
+
+  // Fit the background word to the viewport by measuring its real rendered width.
+  useLayoutEffect(() => {
+    if (!open) return;
+    const el = measureRef.current;
+    if (!el) return;
+
+    const measure = () => {
+      const vw = window.innerWidth || document.documentElement.clientWidth;
+      const REF = 100;
+      el.style.fontSize = `${REF}px`;
+      const natural = el.getBoundingClientRect().width;
+      if (!natural) return;
+      const fitted = Math.min((vw * 0.9) / natural * REF, vw * 0.3);
+      setWordVw((fitted / vw) * 100);
+    };
+
+    measure();
+    window.addEventListener("resize", measure);
+    document.fonts?.ready?.then(measure).catch(() => {});
+    return () => window.removeEventListener("resize", measure);
+  }, [open, hoveredIdx]);
+
   return (
     <>
       {/* TOP FLOATING CORNERS — Ultra-compact minimal nav */}
@@ -78,7 +117,9 @@ export default function StudioNav() {
           className="pointer-events-auto group flex items-center gap-2 rounded-full border border-white/10 bg-[var(--nav-bg)] px-2.5 py-1.5 backdrop-blur-xl transition-colors hover:border-brand-rec/50"
           data-cursor="HOME"
         >
-          <img src="/slogo.png" alt="Sarju Studio" className="h-5 w-5 object-contain" />
+          <span className="grid h-6 w-6 place-items-center rounded-md bg-[#0d0d12] ring-1 ring-white/10">
+            <img src="/slogo.png" alt="Sarju Studio" className="h-4 w-4 object-contain" />
+          </span>
           <span className="font-display text-xs font-bold tracking-tight">SARJU STUDIO</span>
           <span
             title={profile.availability}
@@ -88,9 +129,7 @@ export default function StudioNav() {
 
         {/* Top-Right Utility Controls */}
         <div className="pointer-events-auto flex items-center gap-2">
-          <div className="hidden sm:block">
-            <ThemeToggle />
-          </div>
+          <ThemeToggle />
 
           {/* Unique aperture menu trigger */}
           <button
@@ -117,9 +156,9 @@ export default function StudioNav() {
         </div>
       </header>
 
-      {/* CENTER-RIGHT RADIAL MENU — hover slides a semicircle out of the right edge */}
+      {/* CENTER-RIGHT RADIAL MENU — hover slides a semicircle out of the right edge (desktop only) */}
       <div
-        className="fixed right-0 top-1/2 z-50 -translate-y-1/2"
+        className="fixed right-0 top-1/2 z-50 hidden -translate-y-1/2 md:block"
         onMouseEnter={() => !open && setHoverMenu(true)}
         onMouseLeave={() => setHoverMenu(false)}
       >
@@ -211,31 +250,100 @@ export default function StudioNav() {
             animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
             exit={{ clipPath: "inset(0% 0% 100% 0%)" }}
             transition={{ duration: 0.65, ease: [0.77, 0, 0.175, 1] }}
-            className="fixed inset-0 z-40 flex h-[100dvh] flex-col overflow-hidden text-white"
+            className={`fixed inset-0 z-40 flex h-[100dvh] flex-col overflow-hidden ${
+              mobileLight ? "text-[#0b0b0d]" : "text-white"
+            }`}
           >
-            {/* Full-bleed reactive word — real text replaces the image */}
-            <div className="absolute inset-0 overflow-hidden bg-[#070709]">
-              <div aria-hidden className="absolute inset-0 grid place-items-center">
-                <AnimatePresence mode="popLayout">
-                  <motion.span
-                    key={navItems[hoveredIdx]?.key}
-                    initial={{ opacity: 0, scale: 1.1, filter: "blur(16px)" }}
-                    animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-                    exit={{ opacity: 0, scale: 0.94, filter: "blur(16px)" }}
-                    transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                    className="select-none whitespace-nowrap font-display text-[clamp(88px,27vw,400px)] font-extrabold uppercase leading-none tracking-tight opacity-[0.18]"
-                    style={{ color: navItems[hoveredIdx]?.color }}
+            {/* Opaque base — prevents the page behind bleeding through mid cross-fade */}
+            <div className={`absolute inset-0 ${mobileLight ? "bg-[#f2efe9]" : "bg-[#070709]"}`} />
+
+            {/* Full-bleed reactive colour — item colour fills the background */}
+            <div className="absolute inset-0 overflow-hidden">
+              {!isMobile && (
+                <>
+                  {/* Hidden probe used to measure the exact rendered word width */}
+                  <span
+                    ref={measureRef}
+                    aria-hidden
+                    className="pointer-events-none absolute left-0 top-0 select-none whitespace-nowrap font-display font-extrabold uppercase leading-none tracking-tight opacity-0"
                   >
-                    {navItems[hoveredIdx]?.label}
-                  </motion.span>
-                </AnimatePresence>
+                    {activeItem.label}
+                  </span>
+
+                  <AnimatePresence mode="popLayout">
+                    <motion.div
+                      key={activeItem.key}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                      className="absolute inset-0"
+                      style={{
+                        background: `radial-gradient(130% 130% at 50% 42%, ${activeItem.color} 0%, ${activeItem.color} 52%, #070709 100%)`,
+                      }}
+                    />
+                  </AnimatePresence>
+                </>
+              )}
+
+              {/* Motion background — FluxLines, present on every screen size */}
+              <div className="pointer-events-none absolute inset-0">
+                <FluxLines
+                  colors={["#7C5CFF", "#FF3B1D", "#3B82F6"]}
+                  speed={0.45}
+                  scale={1.6}
+                  glow={1.9}
+                  rimWidth={0.2}
+                  lineWidth={1.1}
+                  flowDirection="down"
+                  opacity={isMobile ? 0.6 : 0.5}
+                  transparent
+                  lightMode={mobileLight}
+                  mixBlendMode={mobileLight ? "normal" : "screen"}
+                  mouseInteraction
+                  clickSwirl
+                />
               </div>
-              <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-transparent to-black/80" />
+
+              {/* White reactive word — desktop only, font-size measured to always fit */}
+              {!isMobile && (
+                <div aria-hidden className="absolute inset-0 grid place-items-center">
+                  <AnimatePresence mode="popLayout">
+                    <motion.span
+                      key={activeItem.key}
+                      initial={{ opacity: 0, scale: 1.08, filter: "blur(16px)" }}
+                      animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+                      exit={{ opacity: 0, scale: 0.94, filter: "blur(16px)" }}
+                      transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                      className="select-none whitespace-nowrap text-center font-display font-extrabold uppercase leading-none tracking-tight text-white"
+                      style={{ fontSize: `${wordVw}vw`, textShadow: "0 10px 70px rgba(0,0,0,0.45)" }}
+                    >
+                      {activeItem.label}
+                    </motion.span>
+                  </AnimatePresence>
+                </div>
+              )}
+
+              {mobileLight ? (
+                <>
+                  <div className="absolute inset-0 bg-white/25" />
+                  <div className="absolute inset-0 bg-gradient-to-b from-white/60 via-transparent to-white/70" />
+                </>
+              ) : (
+                <>
+                  <div className="absolute inset-0 bg-black/25" />
+                  <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/70" />
+                </>
+              )}
             </div>
 
             {/* Top strip */}
             <div className="relative z-10 flex items-center justify-between px-5 pt-16 md:px-14 md:pt-24">
-              <span className="font-mono-tech text-[10px] uppercase tracking-[0.34em] text-white/55">
+              <span
+                className={`font-mono-tech text-[10px] uppercase tracking-[0.34em] ${
+                  mobileLight ? "text-black/55" : "text-white/55"
+                }`}
+              >
                 Menu — Quick Index
               </span>
               <div className="hidden items-center gap-3 sm:flex">
@@ -246,69 +354,113 @@ export default function StudioNav() {
               </div>
             </div>
 
-            {/* Centered list */}
-            <nav
-              aria-label="Primary navigation"
-              className="relative z-10 flex flex-1 flex-col items-center justify-center gap-1 px-6 text-center"
-            >
-              {navItems.map((item, idx) => (
-                <motion.div
-                  key={item.to}
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.12 + idx * 0.06, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                  className="w-full"
-                >
-                  <NavLink
-                    to={item.to}
-                    end={item.to === "/"}
-                    onClick={() => setOpen(false)}
-                    onMouseEnter={() => setHoveredIdx(idx)}
-                    className="inline-flex items-baseline justify-center gap-3 py-1 md:gap-5"
+            {/* Centered list — desktop (hover reactive) */}
+            {!isMobile && (
+              <nav
+                aria-label="Primary navigation"
+                className="relative z-10 flex flex-1 flex-col items-center justify-center gap-1 px-6 text-center"
+              >
+                {navItems.map((item, idx) => (
+                  <motion.div
+                    key={item.to}
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.12 + idx * 0.06, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                    className="w-full"
                   >
-                    <span
-                      className="font-mono-tech text-[10px] tracking-[0.24em] transition-colors duration-300 md:text-xs"
-                      style={{ color: hoveredIdx === idx ? item.color : "rgba(255,255,255,0.35)" }}
+                    <NavLink
+                      to={item.to}
+                      end={item.to === "/"}
+                      onClick={() => setOpen(false)}
+                      onMouseEnter={() => setHoveredIdx(idx)}
+                      className="inline-flex items-baseline justify-center gap-3 py-1 md:gap-5"
                     >
-                      {item.code}
-                    </span>
-                    <span
-                      className="font-display text-4xl font-bold leading-[1.06] tracking-tight transition-all duration-500 md:text-6xl lg:text-7xl"
-                      style={{
-                        color: hoveredIdx === idx ? item.color : "rgba(255,255,255,0.6)",
-                        transform: hoveredIdx === idx ? "scale(1.05)" : "scale(1)",
-                        textShadow: "0 6px 40px rgba(0,0,0,0.55)",
-                      }}
+                      <span
+                        className="font-mono-tech text-[10px] tracking-[0.24em] transition-colors duration-300 md:text-xs"
+                        style={{ color: hoveredIdx === idx ? "rgba(255,255,255,0.85)" : "rgba(255,255,255,0.4)" }}
+                      >
+                        {item.code}
+                      </span>
+                      <span
+                        className="font-display text-4xl font-bold leading-[1.06] tracking-tight transition-all duration-500 md:text-6xl lg:text-7xl"
+                        style={{
+                          color: hoveredIdx === idx ? "#FFFFFF" : "rgba(255,255,255,0.6)",
+                          transform: hoveredIdx === idx ? "scale(1.05)" : "scale(1)",
+                          textShadow: "0 6px 40px rgba(0,0,0,0.55)",
+                        }}
+                      >
+                        {item.label}
+                      </span>
+                    </NavLink>
+                  </motion.div>
+                ))}
+              </nav>
+            )}
+
+            {/* List — mobile (tap-driven, colour-coded rows) */}
+            {isMobile && (
+              <nav
+                aria-label="Primary navigation"
+                className="relative z-10 flex flex-1 flex-col justify-center px-6"
+              >
+                <ul className="w-full">
+                  {navItems.map((item, idx) => (
+                    <motion.li
+                      key={item.to}
+                      initial={{ opacity: 0, y: 26 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.08 + idx * 0.05, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                     >
-                      {item.label}
-                    </span>
-                  </NavLink>
-                </motion.div>
-              ))}
+                      <NavLink
+                        to={item.to}
+                        end={item.to === "/"}
+                        onClick={() => setOpen(false)}
+                        className={`group flex items-center gap-4 border-t py-4 transition-opacity duration-200 last:border-b active:opacity-60 ${
+                          mobileLight ? "border-black/10" : "border-white/12"
+                        }`}
+                      >
+                        <span
+                          className="font-mono-tech text-[11px] tracking-[0.2em]"
+                          style={{ color: item.color }}
+                        >
+                          {item.code}
+                        </span>
+                        <span
+                          className={`flex-1 font-display text-[30px] font-bold uppercase leading-none tracking-tight ${
+                            mobileLight ? "text-[#0b0b0d]" : "text-white"
+                          }`}
+                        >
+                          {item.label}
+                        </span>
+                        <span
+                          className="grid h-9 w-9 shrink-0 place-items-center rounded-full border transition-transform duration-200 group-active:scale-90"
+                          style={{ borderColor: `${item.color}66` }}
+                        >
+                          <ArrowUpRight size={16} style={{ color: item.color }} />
+                        </span>
+                      </NavLink>
+                    </motion.li>
+                  ))}
+                </ul>
+              </nav>
+            )}
 
-              <div className="mt-6 flex items-center gap-3 sm:hidden">
-                <span className="font-mono-tech text-[10px] uppercase tracking-[0.25em] text-white/50">
-                  Appearance
-                </span>
-                <ThemeToggle />
-              </div>
-            </nav>
-
-            {/* Bottom strip */}
-            <div className="relative z-10 border-t border-white/12">
+            {/* Bottom strip — desktop */}
+            <div className="relative z-10 hidden border-t border-white/12 md:block">
               <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3 px-5 py-4 md:px-14">
                 <div className="flex items-center gap-3">
                   <span className="font-mono-tech text-[10px] uppercase tracking-[0.24em] text-white/45">
                     Now viewing
                   </span>
                   <span
-                    className="font-display text-sm font-semibold"
-                    style={{ color: navItems[hoveredIdx]?.color }}
-                  >
-                    {navItems[hoveredIdx]?.label}
+                    className="h-1.5 w-1.5 rounded-full"
+                    style={{ background: activeItem.color }}
+                  />
+                  <span className="font-display text-sm font-semibold text-white">
+                    {activeItem.label}
                   </span>
                   <span className="hidden font-mono-tech text-[10px] uppercase tracking-[0.2em] text-white/40 sm:inline">
-                    {navItems[hoveredIdx]?.sub}
+                    {activeItem.sub}
                   </span>
                 </div>
                 <div className="hidden flex-wrap items-center gap-2 sm:flex">

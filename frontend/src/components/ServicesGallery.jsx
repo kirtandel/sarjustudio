@@ -69,9 +69,9 @@ export default function ServicesGallery({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.65, delay: (idx % 3) * 0.06, ease: EASE }}
-            className="aspect-[4/5]"
+            className="group"
           >
-            <div className="group relative h-full w-full overflow-hidden rounded-2xl border border-white/10 bg-panel">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-white/10 bg-panel">
               <img
                 src={img.thumbUrl}
                 alt={serviceLabel(img)}
@@ -79,16 +79,15 @@ export default function ServicesGallery({
                 draggable="false"
                 className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent keep-dark" />
+            </div>
 
-              <div className="absolute inset-x-0 bottom-0 p-6 text-white keep-dark md:p-7">
-                <div className="font-mono-tech text-[10px] uppercase tracking-[0.24em] text-brand-rec">
-                  {String(idx + 1).padStart(2, "0")}
-                </div>
-                <h3 className="mt-1 font-display text-xl font-bold tracking-tight md:text-2xl">
-                  {serviceLabel(img)}
-                </h3>
-              </div>
+            <div className="mt-3 flex items-baseline gap-2">
+              <span className="font-mono-tech text-[10px] uppercase tracking-[0.24em] text-brand-rec">
+                {String(idx + 1).padStart(2, "0")}
+              </span>
+              <h3 className="font-display text-base font-bold tracking-tight md:text-lg">
+                {serviceLabel(img)}
+              </h3>
             </div>
           </motion.div>
         ))}

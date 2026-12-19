@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   Phone,
@@ -16,7 +16,7 @@ import {
   Layers,
   Send,
 } from "lucide-react";
-import { profile, socials, services } from "../data/mock";
+import { profile, socials } from "../data/mock";
 import { toast } from "sonner";
 import Marquee from "../components/motion/Marquee";
 import Magnetic from "../components/motion/Magnetic";
@@ -43,42 +43,31 @@ const perks = [
   { icon: Zap, t: "Quick replies", d: "Most messages answered within a few hours on WhatsApp." },
   { icon: BadgeCheck, t: "Clear pricing", d: "Transparent quotes — no surprises after the project starts." },
   { icon: RefreshCw, t: "Multiple revisions", d: "We refine until you're genuinely happy with the result." },
-  { icon: Layers, t: "Comprehensive services", d: "From wedding films to website development — all in one place." },
+  { icon: Layers, t: "Comprehensive services", d: "From brand films to website development — all in one place." },
+];
+
+const countries = [
+  "India", "United States", "United Kingdom", "United Arab Emirates", "Canada", "Australia",
+  "Singapore", "Germany", "France", "Netherlands", "Saudi Arabia", "Qatar", "Kuwait", "Oman",
+  "Kenya", "South Africa", "New Zealand", "Ireland", "Italy", "Spain", "Japan", "Malaysia", "Other",
 ];
 
 export default function Contact() {
   const isLight = useIsLightMode();
-  const [searchParams] = useSearchParams();
-  const initialService = searchParams.get("service");
 
-  const [selectedServices, setSelectedServices] = useState(() =>
-    initialService ? [initialService] : ["Reels Editing"]
-  );
   const [name, setName] = useState("");
   const [emailInput, setEmailInput] = useState("");
+  const [phone, setPhone] = useState("");
+  const [country, setCountry] = useState("India");
   const [brief, setBrief] = useState("");
-  const [timeline, setTimeline] = useState("Within 2 weeks");
-
-  useEffect(() => {
-    if (initialService) {
-      setSelectedServices((prev) => (prev.includes(initialService) ? prev : [initialService, ...prev]));
-    }
-  }, [initialService]);
-
-  const toggleService = (title) => {
-    setSelectedServices((prev) =>
-      prev.includes(title) ? prev.filter((x) => x !== title) : [...prev, title]
-    );
-  };
 
   const buildBriefBody = () => {
-    const chosen = selectedServices.length ? selectedServices.join(", ") : "General Creative Inquiry";
     return [
       `Hi Sarju Studio!`,
       name ? `Name: ${name}` : null,
+      phone ? `Number: ${phone}` : null,
       emailInput ? `Email: ${emailInput}` : null,
-      `Services: ${chosen}`,
-      `Timeline: ${timeline}`,
+      country ? `Country: ${country}` : null,
       brief ? `Brief: ${brief}` : null,
     ]
       .filter(Boolean)
@@ -95,9 +84,7 @@ export default function Contact() {
   };
 
   const handleSendEmail = () => {
-    const subject = encodeURIComponent(
-      `Project Inquiry — ${selectedServices.join(", ") || "Sarju Studio"}`
-    );
+    const subject = encodeURIComponent(`Project Inquiry — Sarju Studio`);
     const body = encodeURIComponent(buildBriefBody());
     window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
     toast.success("Opening your email client with the brief");
@@ -133,9 +120,9 @@ export default function Contact() {
   const directChannels = [
     {
       Icon: WhatsAppIcon,
-      label: "WhatsApp",
+      label: "WhatsApp Direct",
       value: profile.phone,
-      cta: "Chat now",
+      cta: "Start a chat",
       href: waHref,
       external: true,
       color: "#25D366",
@@ -143,7 +130,7 @@ export default function Contact() {
     },
     {
       Icon: Phone,
-      label: "Call direct",
+      label: "Studio Line",
       value: profile.phone,
       cta: "Place a call",
       href: `tel:${profile.whatsappFull}`,
@@ -153,9 +140,9 @@ export default function Contact() {
     },
     {
       Icon: Mail,
-      label: "Email",
+      label: "Studio Inbox",
       value: profile.email,
-      cta: "Send an email",
+      cta: "Write a brief",
       href: `mailto:${profile.email}?subject=Project%20Inquiry%20%E2%80%94%20Sarju%20Studio`,
       external: false,
       color: "#FF3B1D",
@@ -229,30 +216,6 @@ export default function Contact() {
               Tell us what we&apos;re creating together.
             </h2>
 
-            {/* Multi-Select Services */}
-            <div className="mt-6">
-              <label className="eyebrow block text-white/50">Select Services</label>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {services.map((s) => {
-                  const active = selectedServices.includes(s.title);
-                  return (
-                    <button
-                      key={s.title}
-                      type="button"
-                      onClick={() => toggleService(s.title)}
-                      className={`rounded-full border px-3.5 py-1.5 text-xs transition-all ${
-                        active
-                          ? "border-brand-rec bg-brand-rec text-white"
-                          : "border-white/15 bg-base text-white/65 hover:border-white/40 hover:text-white"
-                      }`}
-                    >
-                      {s.title}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="contact-name" className="eyebrow block text-white/50">
@@ -264,7 +227,7 @@ export default function Contact() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Alex / Brand Name"
-                  className="mt-2 w-full rounded-xl border border-white/15 bg-base px-4 py-3 text-sm outline-none transition-colors focus:border-brand-rec"
+                  className="mt-2 w-full rounded-xl border border-white/15 bg-base px-4 py-3 text-sm outline-none transition-colors focus:border-brand-1"
                 />
               </div>
               <div>
@@ -277,28 +240,38 @@ export default function Contact() {
                   value={emailInput}
                   onChange={(e) => setEmailInput(e.target.value)}
                   placeholder="you@brand.com"
-                  className="mt-2 w-full rounded-xl border border-white/15 bg-base px-4 py-3 text-sm outline-none transition-colors focus:border-brand-rec"
+                  className="mt-2 w-full rounded-xl border border-white/15 bg-base px-4 py-3 text-sm outline-none transition-colors focus:border-brand-1"
                 />
               </div>
-            </div>
-
-            <div className="mt-5">
-              <label className="eyebrow block text-white/50">Target Timeline</label>
-              <div className="mt-2 flex flex-wrap gap-2">
-                {["ASAP / Rush", "Within 2 weeks", "This month", "Ongoing monthly"].map((t) => (
-                  <button
-                    key={t}
-                    type="button"
-                    onClick={() => setTimeline(t)}
-                    className={`rounded-full border px-3.5 py-1.5 font-mono-tech text-[11px] transition-all ${
-                      timeline === t
-                        ? "border-brand-1 bg-brand-1/20 text-white"
-                        : "border-white/12 text-white/55 hover:border-white/30"
-                    }`}
-                  >
-                    {t}
-                  </button>
-                ))}
+              <div>
+                <label htmlFor="contact-country" className="eyebrow block text-white/50">
+                  Country
+                </label>
+                <select
+                  id="contact-country"
+                  value={country}
+                  onChange={(e) => setCountry(e.target.value)}
+                  className="mt-2 w-full rounded-xl border border-white/15 bg-base px-4 py-3 text-sm outline-none transition-colors focus:border-brand-1"
+                >
+                  {countries.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="contact-phone" className="eyebrow block text-white/50">
+                  Your Number
+                </label>
+                <input
+                  id="contact-phone"
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="+91 00000 00000"
+                  className="mt-2 w-full rounded-xl border border-white/15 bg-base px-4 py-3 text-sm outline-none transition-colors focus:border-brand-1"
+                />
               </div>
             </div>
 
@@ -312,7 +285,7 @@ export default function Contact() {
                 value={brief}
                 onChange={(e) => setBrief(e.target.value)}
                 placeholder="Share links, shoot location, deliverables, or the story you want to tell..."
-                className="mt-2 w-full rounded-xl border border-white/15 bg-base px-4 py-3 text-sm outline-none transition-colors focus:border-brand-rec"
+                className="mt-2 w-full rounded-xl border border-white/15 bg-base px-4 py-3 text-sm outline-none transition-colors focus:border-brand-1"
               />
             </div>
 
@@ -357,8 +330,15 @@ export default function Contact() {
                     </span>
                     <div className="min-w-0">
                       <div className="eyebrow text-white/45">{c.label}</div>
-                      <div className="mt-0.5 truncate font-display text-lg font-bold">
+                      <div className="mt-0.5 truncate font-mono-tech text-lg tracking-tight">
                         {c.value}
+                      </div>
+                      <div className="mt-1 inline-flex items-center gap-1.5 font-mono-tech text-[10px] uppercase tracking-[0.16em] text-white/45">
+                        {c.cta}
+                        <ArrowUpRight
+                          size={11}
+                          className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        />
                       </div>
                     </div>
                   </div>
@@ -368,7 +348,7 @@ export default function Contact() {
                       e.stopPropagation();
                       copy(c.copyValue, c.label);
                     }}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/12 px-3 py-1.5 font-mono-tech text-[10px] uppercase tracking-[0.18em] text-white/60 hover:border-brand-rec hover:text-white"
+                    className="hidden shrink-0 items-center gap-1.5 rounded-full border border-white/12 px-3 py-1.5 font-mono-tech text-[10px] uppercase tracking-[0.18em] text-white/60 hover:border-brand-rec hover:text-white sm:inline-flex"
                   >
                     <Copy size={12} /> Copy
                   </button>
