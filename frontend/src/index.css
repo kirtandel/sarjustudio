@@ -307,32 +307,25 @@ html.lenis body {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #ffffff;
-  background: var(--brand-rec);
+  background-color: var(--brand-rec);
+  background-image: linear-gradient(120deg, var(--brand-1), var(--brand-2));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
   border-radius: 999px;
   border: 0;
   overflow: hidden;
-  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 320ms ease, background-color 320ms ease;
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 320ms ease,
+    background-size 360ms ease;
   box-shadow: 0 12px 32px rgba(255, 59, 29, 0.28);
 }
 .btn-cinema > * {
   position: relative;
   z-index: 2;
 }
-.btn-cinema::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(120deg, var(--brand-1), var(--brand-2));
-  opacity: 0;
-  transition: opacity 360ms ease;
-}
 .btn-cinema:hover {
   transform: translateY(-2px);
   box-shadow: 0 18px 44px rgba(124, 92, 255, 0.38);
-}
-.btn-cinema:hover::before {
-  opacity: 1;
+  background-size: 100% 100%;
 }
 
 .btn-neon {

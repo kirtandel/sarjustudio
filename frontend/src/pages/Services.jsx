@@ -86,7 +86,10 @@ export default function Services() {
           </h2>
         </div>
 
-        <ServicesGallery className="mt-14" />
+        <ServicesGallery
+          className="mt-14"
+          gridClassName="grid-cols-2 lg:grid-cols-5"
+        />
       </section>
 
       {/* ============================================================
@@ -142,9 +145,6 @@ export default function Services() {
               <div className="flex flex-wrap gap-3 md:justify-end">
                 <Link to="/contact" className="btn-cinema">
                   Start a brief <ArrowUpRight size={15} />
-                </Link>
-                <Link to="/work" className="btn-ghost">
-                  Explore archive
                 </Link>
               </div>
             </div>

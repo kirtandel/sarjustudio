@@ -48,9 +48,9 @@ export default function Work() {
           </h1>
 
           <p className="mt-8 max-w-2xl text-sm leading-relaxed text-white/65 md:text-base">
-            The work speaks first — a curated anthology of pre-wedding films, commercial shoots,
-            aerial cinematography, graphic design, product photography, and web design. Each frame is
-            streamed live from our Cloudinary archive.
+            The work speaks first — a curated anthology of commercial shoots, event films, graphic
+            design, product photography, and web design. Each frame is streamed live from our
+            Cloudinary archive.
           </p>
         </div>
       </section>
@@ -148,7 +148,7 @@ export default function Work() {
                 <p className="text-xs italic text-white/50">…and many more private projects.</p>
                 <Magnetic strength={0.25}>
                   <Link to="/contact" className="btn-cinema">
-                    Request private reel <ArrowUpRight size={15} />
+                    Book a private call <ArrowUpRight size={15} />
                   </Link>
                 </Magnetic>
               </div>

@@ -190,13 +190,9 @@ export default function Home() {
           </div>
 
           {/* Interactive Cinema Viewfinder Composition */}
-          <div className="lg:col-span-4">
+          <div className="hidden md:block lg:col-span-4">
             <div className="relative mx-auto max-w-[360px] lg:ml-auto lg:mr-0">
-              <Link
-                to="/work/Commercial"
-                data-cursor="WATCH"
-                className="group relative block aspect-[4/5] overflow-hidden rounded-2xl border border-white/15 bg-panel shadow-[0_30px_90px_rgba(0,0,0,0.45)]"
-              >
+              <div className="relative block aspect-[4/5] overflow-hidden rounded-2xl border border-white/15 bg-panel shadow-[0_30px_90px_rgba(0,0,0,0.45)]">
                 {/* Featured still preview — plain swap, no transition */}
                 {heroImage && (
                   <img
@@ -224,21 +220,8 @@ export default function Home() {
                     <span className="absolute bottom-0 right-0 h-3 w-3 border-b border-r border-white/40" />
                   </div>
 
-                  <div className="flex items-end justify-between gap-2">
-                    <div>
-                      <div className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-white/60">
-                        Featured Showreel
-                      </div>
-                      <div className="mt-0.5 font-display text-lg font-bold tracking-tight">
-                        Commercial &amp; Films
-                      </div>
-                    </div>
-                    <span className="grid h-9 w-9 place-items-center rounded-full bg-brand-rec text-white transition-transform duration-300 group-hover:rotate-45">
-                      <ArrowUpRight size={16} />
-                    </span>
-                  </div>
                 </div>
-              </Link>
+              </div>
 
               {/* Rotating Studio Stamp */}
               <div className="pointer-events-none absolute -bottom-8 -left-8 hidden h-28 w-28 sm:block">
@@ -267,11 +250,7 @@ export default function Home() {
             Scroll to direct
           </div>
           <div className="hidden items-center gap-6 font-mono-tech text-[10px] uppercase tracking-[0.22em] text-white/45 md:flex">
-            <span>Pre-Wedding</span>
-            <span>·</span>
             <span>Commercial</span>
-            <span>·</span>
-            <span>Drone</span>
             <span>·</span>
             <span>Design</span>
             <span>·</span>
@@ -286,10 +265,7 @@ export default function Home() {
       <div className="border-y border-white/10 bg-base-2 py-5">
         <Marquee speed={30} className="mask-fade-x">
           {[
-            "Pre-Wedding Films",
             "Commercial Reels",
-            "Government Campaigns",
-            "Drone Cinematography",
             "Product Shoots",
             "Graphic Design",
             "AI Visuals",

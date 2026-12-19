@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion, useScroll, useSpring } from "framer-motion";
 import {
   Sparkles,
+  Scissors,
   ArrowUpRight,
   Award,
   Globe2,
@@ -11,54 +12,25 @@ import {
   Camera,
   Video,
   Palette,
-  Plane,
   Instagram,
   Monitor,
   Package,
+  Wand2,
+  Image,
 } from "lucide-react";
-import { profile, tools, journey, projects } from "../data/mock";
+import { profile, tools, journey } from "../data/mock";
 import Marquee from "../components/motion/Marquee";
 import Magnetic from "../components/motion/Magnetic";
-import { Reveal, CharReveal, ImageMaskReveal, EASE } from "../components/motion/Reveal";
+import { Reveal, CharReveal, EASE } from "../components/motion/Reveal";
 import FluxLines from "../components/backgrounds/FluxLines";
 import FloatingLines from "../components/backgrounds/FloatingLines";
 import useIsLightMode from "../hooks/useIsLightMode";
 
 const skills = [
   {
-    icon: Video,
-    title: "Pre-Wedding Films",
-    desc: "Cinematic pre-wedding edits, couple stories and romantic highlight reels — colour graded, music synced, story driven.",
-  },
-  {
-    icon: Camera,
-    title: "Commercial Content",
-    desc: "Brand reels, product launches and ad films designed to convert. Punchy cuts, bold typography, modern motion design.",
-  },
-  {
-    icon: Clapperboard,
-    title: "Government Projects",
-    desc: "Awareness campaigns, event coverage and official documentaries handled with full confidentiality and on-time delivery.",
-  },
-  {
-    icon: Video,
-    title: "Event Shoots",
-    desc: "Birthdays, baby showers, car and bike delivery videos and celebrations — beautifully edited memories.",
-  },
-  {
-    icon: Instagram,
-    title: "Instagram Management",
-    desc: "End-to-end content creation, scheduling and editing for multiple Instagram pages. Reels, posts, stories — done right.",
-  },
-  {
-    icon: Palette,
-    title: "Graphic Design",
-    desc: "Posters, thumbnails, brand kits and motion graphics built in Photoshop, Lightroom and After Effects.",
-  },
-  {
-    icon: Plane,
-    title: "Drone Services",
-    desc: "Aerial photography and videography with certified pilot expertise. Perfect for events, real estate and cinematic shots.",
+    icon: Monitor,
+    title: "Website Designing",
+    desc: "Modern, responsive website design and development. Beautiful UI/UX that represents your brand and converts visitors.",
   },
   {
     icon: Package,
@@ -66,9 +38,39 @@ const skills = [
     desc: "Professional product photography and videography for e-commerce, brands and marketing campaigns.",
   },
   {
-    icon: Monitor,
-    title: "Website Designing",
-    desc: "Modern, responsive website design and development. Beautiful UI/UX that represents your brand and converts visitors.",
+    icon: Palette,
+    title: "Graphic Design",
+    desc: "Posters, thumbnails, brand kits and motion graphics built in Photoshop, Lightroom and After Effects.",
+  },
+  {
+    icon: Video,
+    title: "Video Editing",
+    desc: "Colour grading, sound design, motion graphics and full post-production for films, reels and ad films.",
+  },
+  {
+    icon: Image,
+    title: "Photo Editing",
+    desc: "Retouching, colour correction and background removal — turning raw shots into polished, print-ready visuals.",
+  },
+  {
+    icon: Wand2,
+    title: "AI Contents",
+    desc: "AI-generated images and AI-enhanced designs for modern creative projects and fast campaign turnarounds.",
+  },
+  {
+    icon: Instagram,
+    title: "Instagram Management",
+    desc: "End-to-end content creation, scheduling and editing for multiple Instagram pages. Reels, posts, stories — done right.",
+  },
+  {
+    icon: Camera,
+    title: "Commercial Content",
+    desc: "Brand reels, product launches and ad films designed to convert. Punchy cuts, bold typography, modern motion design.",
+  },
+  {
+    icon: Scissors,
+    title: "Reels Editing",
+    desc: "Scroll-stopping short-form edits — trendy transitions, music sync and punchy effects built for Instagram Reels.",
   },
 ];
 
@@ -138,8 +140,8 @@ export default function About() {
             <p className="mt-6 text-sm leading-relaxed text-white/65 md:text-base">
               I take on projects across{" "}
               <span className="text-white font-medium">
-                pre-wedding films, commercial content, government projects, event shoots, Instagram
-                management, graphic design, drone services, product shoots and website development
+                commercial content, government projects, event shoots, Instagram management, graphic
+                design, AI visuals, product shoots and website development
               </span>
               . I manage content for multiple Instagram pages and serve both government and private
               commercial clients worldwide.
@@ -157,14 +159,6 @@ export default function About() {
           </Reveal>
 
           <div className="lg:col-span-5 space-y-5">
-            <ImageMaskReveal className="rounded-2xl border border-white/10">
-              <img
-                src={projects[4].poster}
-                alt="Sarju Studio cinematography"
-                className="aspect-[16/10] w-full object-cover"
-              />
-            </ImageMaskReveal>
-
             <div className="grid grid-cols-2 gap-3">
               {statCards.map((s) => (
                 <div key={s.label} className="card-surface p-5">
@@ -228,7 +222,7 @@ export default function About() {
       </section>
 
       {/* ============================================================
-          TIMELINE (2020 — 2025)
+          TIMELINE (2023 — 2026)
       ============================================================ */}
       <section className="relative overflow-hidden border-y border-white/10 bg-base-2 py-20 md:py-28">
         <div className="pointer-events-none absolute inset-0">
@@ -253,7 +247,7 @@ export default function About() {
         </div>
         <div className="relative z-10 mx-auto max-w-[1440px] px-5 md:px-10">
           <Reveal>
-            <div className="eyebrow text-brand-rec">The Journey // 2020 — 2025</div>
+            <div className="eyebrow text-brand-rec">The Journey // 2023 — 2026</div>
             <h2 className="mt-3 font-display text-3xl font-bold uppercase tracking-tight md:text-5xl">
               From creator to{" "}
               <span className="italic-accent grad-text lowercase font-normal">digital studio.</span>
@@ -307,23 +301,41 @@ export default function About() {
       ============================================================ */}
       <section className="mx-auto max-w-[1440px] px-5 py-20 md:px-10">
         <Reveal>
-          <div className="rounded-3xl border border-white/10 card-featured p-8 md:p-14">
-            <div className="eyebrow text-brand-rec">Community Work</div>
-            <h3 className="mt-4 max-w-2xl font-display text-3xl font-bold tracking-tight md:text-5xl">
-              Beyond editing, I give back.
-            </h3>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/75 md:text-lg">
-              I am also an audio-visual volunteer at{" "}
-              <a
-                href="https://www.baps.org/home.aspx"
-                target="_blank"
-                rel="noreferrer"
-                className="font-medium text-brand-rec underline decoration-brand-rec/40 underline-offset-4 hover:text-white"
-              >
-                BAPS Swaminarayan Sanstha
-              </a>
-              , contributing to community projects and cultural events through my digital skills.
-            </p>
+          <div className="relative overflow-hidden rounded-3xl border border-white/10 card-featured p-8 md:p-14">
+            <div className="pointer-events-none absolute inset-0">
+              <FluxLines
+                colors={["#FF3B1D", "#7C5CFF", "#C084FC"]}
+                speed={0.42}
+                scale={1.55}
+                glow={1.7}
+                rimWidth={0.2}
+                lineWidth={1}
+                flowDirection="right"
+                lightMode={isLight}
+                mixBlendMode={isLight ? "normal" : "screen"}
+                opacity={isLight ? 0.22 : 0.4}
+                mouseInteraction
+                clickSwirl
+              />
+            </div>
+            <div className="relative z-10">
+              <div className="eyebrow text-brand-rec">Community Work</div>
+              <h3 className="mt-4 max-w-2xl font-display text-3xl font-bold tracking-tight md:text-5xl">
+                Beyond editing, I give back.
+              </h3>
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/75 md:text-lg">
+                I am also an audio-visual volunteer at{" "}
+                <a
+                  href="https://www.baps.org/home.aspx"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-medium text-brand-rec underline decoration-brand-rec/40 underline-offset-4 hover:text-white"
+                >
+                  BAPS Swaminarayan Sanstha
+                </a>
+                , contributing to community projects and cultural events through my digital skills.
+              </p>
+            </div>
           </div>
         </Reveal>
       </section>

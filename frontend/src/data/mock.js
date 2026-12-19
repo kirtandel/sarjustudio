@@ -6,15 +6,15 @@ export const profile = {
   role: "Digital Creator",
   tagline: "I cut frames that move people.",
   intro:
-    "Full-time freelance digital creator crafting cinematic stories for pre-weddings, brands and government campaigns. I work with clients across India and abroad.",
+    "Full-time freelance digital creator crafting cinematic stories for brands, products and government campaigns. I work with clients across India and abroad.",
   longIntro:
-    "Hi, I'm Sarju Studio — a full-time Digital Creator. For the last several years I have been crafting visuals that don't just look beautiful, they feel something. From intimate pre-wedding films to high-energy commercial reels, from product shoots to government campaigns, every frame I cut carries a piece of the story it's trying to tell.",
+    "Hi, I'm Sarju Studio — a full-time Digital Creator. For the last several years I have been crafting visuals that don't just look beautiful, they feel something. From high-energy commercial reels to product shoots, from event films to government campaigns, every frame I cut carries a piece of the story it's trying to tell.",
   location: "Freelancing Worldwide",
   availability: "Available for new projects",
-  whatsapp: "9664546853",
-  whatsappFull: "+919664546853",
+  whatsapp: "9911776889",
+  whatsappFull: "+919911776889",
   email: "thesarjustudio@gmail.com",
-  phone: "+91 96645 46853",
+  phone: "+91 99117 76889",
   experienceYears: 5,
   projectsDelivered: 180,
   happyClients: 60, 
@@ -42,18 +42,6 @@ export const services = [
       "Text overlays and animations",
       "Color grading and filters",
       "Optimized for Instagram format"
-    ]
-  },
-  {
-    title: "Pre-Wedding Films",
-    desc: "Cinematic couple stories — colour graded, music synced, story driven.",
-    tag: "Cinematic",
-    features: [
-      "Cinematic pre-wedding highlights (3-5 minutes)",
-      "Couple story & romance coverage",
-      "Color grading & color correction",
-      "Music licensing & synchronization",
-      "Multiple format delivery (4K, 1080p, social media)"
     ]
   },
   {
@@ -129,18 +117,6 @@ export const services = [
     ]
   },
   {
-    title: "Drone Services",
-    desc: "Certified aerial photography and videography for events and real estate.",
-    tag: "Aerial",
-    features: [
-      "Certified drone pilot services",
-      "Aerial cinematography",
-      "Real estate photography",
-      "Event aerial coverage",
-      "4K aerial footage delivery"
-    ]
-  },
-  {
     title: "Product Shoots",
     desc: "Studio-quality product photography and 360° video for e-commerce.",
     tag: "Studio",
@@ -191,25 +167,15 @@ export const tools = [
 ];
 
 export const journey = [
-  { year: "2020", title: "Started Creating", desc: "During college time, picked up video editing and started creating pre-wedding highlights for local studios." },
-  { year: "2021", title: "First Brand", desc: "Began handling commercial content and Instagram page management for growing businesses." },
-  { year: "2022", title: "Government Projects", desc: "Onboarded for confidential government awareness campaigns and event coverage." },
-  { year: "2023", title: "Going Full-Time", desc: "Left part-time work and went all-in on freelancing as a full-time Digital Creator." },
-  { year: "2024", title: "Global Expansion", desc: "Started serving international clients and expanded services to include drone operations and graphic design." },
-  { year: "2025", title: "Digital Creator Studio", desc: "Running comprehensive creative services: pre-wedding films, commercial content, drone services, graphic design, and website development." },
+  { year: "2023", title: "Started Creating", desc: "During college, picked up video editing and began crafting highlight reels and social edits for local brands." },
+  { year: "2024", title: "Finding My Style", desc: "Built a signature look — punchy cuts, clean typography and modern motion — and started working with a growing roster of brands." },
+  { year: "2025", title: "Expanding the Craft", desc: "Grew beyond editing into graphic design, product shoots and Instagram page management, serving clients across India and abroad." },
+  { year: "2026", title: "Digital Creator Studio", desc: "Running comprehensive creative services — commercial films, product shoots, graphic design, AI visuals and website development." },
 ];
 
-export const categories = ["All", "Pre-Wedding", "Graphic Design", "Events", "Product Shoot", "Drone Service", "Website Design", "Commercial", "Branding"];
+export const categories = ["All", "Graphic Design", "Events", "Product Shoot", "Website Design", "Commercial", "Branding"];
 
 export const projects = [
-  {
-    id: 1,
-    category: "Pre-Wedding",
-    title: "Pre-Wedding Films",
-    discipline: "Cinematic",
-    description: "Cinematic couple stories — colour graded, music synced and story driven.",
-    poster: "https://lh3.googleusercontent.com/d/1rXytVsGKS-cD79KpzPMLqJ6G7bzJ42Xt=w800-h600",
-  },
   {
     id: 2,
     category: "Graphic Design",
@@ -233,14 +199,6 @@ export const projects = [
     discipline: "Digital",
     description: "Modern responsive websites with UI/UX built to convert visitors.",
     poster: "https://lh3.googleusercontent.com/d/1dgSZ-fXE6SrHw7yPMfUPa7l14FrwBNIz=w800-h600",
-  },
-  {
-    id: 5,
-    category: "Drone Service",
-    title: "Drone Services",
-    discipline: "Aerial",
-    description: "Certified aerial photography and videography for events and real estate.",
-    poster: "https://lh3.googleusercontent.com/d/1rkyqR_5dmvZzpll9jN39FnfwNYNTtZxB=w800-h600",
   },
   {
     id: 6,
@@ -269,14 +227,6 @@ export const projects = [
 ];
 
 export const workDetails = {
-  "Pre-Wedding": {
-    title: "Pre-Wedding Films",
-    discipline: "Cinematic",
-    subtitle: "Romantic Indian Pre-Wedding Photography",
-    description:
-      "Capturing beautiful moments before the big day. Traditional and contemporary Indian pre-wedding shoots with romantic couple portraits, candid moments, and cultural celebrations.",
-    color: "#FF2D6F",
-  },
   "Graphic Design": {
     title: "Graphic Design",
     discipline: "Design",
@@ -300,14 +250,6 @@ export const workDetails = {
     description:
       "Beautiful and functional website designs for cafes, hotels, shops, gyms, and other businesses with Indian aesthetics and modern UI/UX.",
     color: "#06B6D4",
-  },
-  "Drone Service": {
-    title: "Drone Services",
-    discipline: "Aerial",
-    subtitle: "Aerial Photography & Videography",
-    description:
-      "Stunning aerial shots using certified drone services for real estate, events, landscapes, and industrial projects across India.",
-    color: "#8B5CF6",
   },
   "Product Shoot": {
     title: "Product Shoots",
@@ -365,10 +307,5 @@ export const testimonials = [
     name: "Karan Singh",
     role: "Founder, Boketto Travels",
     quote: "Our travel content has never looked better. Sarju Studio has a unique eye for storytelling through editing.",
-  },
-  {
-    name: "Sneha Reddy",
-    role: "Pre-Wedding Client",
-    quote: "He captured emotions we didn't even know existed in our pre-wedding footage. Absolutely magical work.",
   },
 ];
