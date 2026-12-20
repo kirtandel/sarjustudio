@@ -1,9 +1,8 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { useParams, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft,
-  ArrowRight,
   ArrowUpRight,
   Image as ImageIcon,
   Film,
@@ -13,9 +12,10 @@ import {
   RefreshCw,
   Maximize2,
 } from "lucide-react";
-import { projects, workDetails } from "../data/mock";
+import { workDetails, resolveWorkCategory, WEBSITE_PROJECTS, websiteShotUrl, fallbackShotUrl } from "../data/mock";
 import {
   CLOUDINARY_IMAGE_ENDPOINTS,
+  CLOUDINARY_VIDEO_ENDPOINTS,
   fetchCategoryMedia,
 } from "../services/cloudinary";
 import { Reveal, CharReveal, EASE } from "../components/motion/Reveal";
@@ -23,10 +23,102 @@ import FluxLines from "../components/backgrounds/FluxLines";
 import FloatingLines from "../components/backgrounds/FloatingLines";
 import useIsLightMode from "../hooks/useIsLightMode";
 
+const domainOf = (value) => {
+  try {
+    return new URL(value).hostname.replace(/^www\./, "");
+  } catch {
+    return value;
+  }
+};
+
+/** Browser-framed card showing a live client site's homepage screenshot. */
+function WebsiteCard({ site, index }) {
+  const imgRef = useRef(null);
+  const [status, setStatus] = useState("loading"); // loading | loaded | failed
+
+  // A cached screenshot can finish loading before React attaches onLoad, which
+  // would leave the image stuck at opacity-0. Detect that on mount.
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) setStatus("loaded");
+  }, []);
+
+  return (
+    <Reveal delay={Math.min(index * 0.03, 0.28)}>
+      <a
+        href={site.url}
+        target="_blank"
+        rel="noreferrer"
+        className="group block overflow-hidden rounded-2xl border border-white/10 bg-base-2 transition-all duration-500 hover:-translate-y-1 hover:border-brand-rec/60"
+      >
+        {/* Browser chrome */}
+        <div className="flex items-center gap-1.5 border-b border-white/10 bg-white/[0.03] px-2.5 py-2">
+          <span className="h-2 w-2 rounded-full bg-[#FF5F57]" />
+          <span className="h-2 w-2 rounded-full bg-[#FEBC2E]" />
+          <span className="h-2 w-2 rounded-full bg-[#28C840]" />
+          <span className="ml-1.5 min-w-0 flex-1 truncate rounded-md bg-black/25 px-2 py-0.5 font-mono-tech text-[9px] tracking-[0.04em] text-white/55 keep-dark">
+            {domainOf(site.url)}
+          </span>
+        </div>
+
+        {/* Homepage screenshot */}
+        <div className="relative aspect-[16/11] w-full overflow-hidden bg-base-2">
+          {status !== "failed" && (
+            <>
+              {status !== "loaded" && (
+                <div className="absolute inset-0 animate-pulse bg-white/5" />
+              )}
+              <img
+                ref={imgRef}
+                src={site.fallback ? fallbackShotUrl(site.url) : websiteShotUrl(site.url)}
+                alt={`${site.name} homepage preview`}
+                loading="lazy"
+                draggable="false"
+                onLoad={() => setStatus("loaded")}
+                onError={() => setStatus("failed")}
+                className={`h-full w-full object-cover object-top transition-all duration-700 group-hover:scale-[1.04] ${
+                  status === "loaded" ? "opacity-100" : "opacity-0"
+                }`}
+              />
+            </>
+          )}
+          {status === "failed" && (
+            <div className="grid h-full w-full place-items-center bg-gradient-to-br from-brand-1/25 via-base-2 to-brand-rec/25 px-3 text-center">
+              <span className="font-display text-lg font-extrabold uppercase tracking-tight text-white/75">
+                {site.name}
+              </span>
+            </div>
+          )}
+
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/45 opacity-0 backdrop-blur-[2px] transition-opacity duration-300 group-hover:opacity-100 keep-dark">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 font-mono-tech text-[10px] uppercase tracking-[0.18em] text-white">
+              Visit site <ArrowUpRight size={13} />
+            </span>
+          </div>
+        </div>
+
+        {/* Caption below image */}
+        <div className="flex items-center justify-between gap-2 px-3 py-2.5">
+          <div className="min-w-0">
+            <div className="truncate font-grotesk text-[13px] font-semibold">{site.name}</div>
+            <div className="mt-0.5 truncate font-mono-tech text-[9px] uppercase tracking-[0.16em] text-white/40">
+              {site.tag}
+            </div>
+          </div>
+          <ArrowUpRight
+            size={14}
+            className="shrink-0 text-white/35 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-rec"
+          />
+        </div>
+      </a>
+    </Reveal>
+  );
+}
+
 export default function WorkDetail() {
   const isLight = useIsLightMode();
   const { category: rawCategory } = useParams();
-  const category = rawCategory ? decodeURIComponent(rawCategory) : "";
+  const category = resolveWorkCategory(rawCategory ? decodeURIComponent(rawCategory) : "");
   const workDetail = workDetails[category];
 
   const [images, setImages] = useState([]);
@@ -39,6 +131,14 @@ export default function WorkDetail() {
 
   const loadMedia = useCallback(() => {
     if (!category || !workDetail) {
+      setLoading(false);
+      return;
+    }
+    // Website Development has no Cloudinary manifest — it renders live site cards.
+    if (category === "Website Development") {
+      setImages([]);
+      setVideos([]);
+      setError(null);
       setLoading(false);
       return;
     }
@@ -62,7 +162,8 @@ export default function WorkDetail() {
   // Keyboard navigation inside lightbox
   useEffect(() => {
     if (lightboxIdx === null) return;
-    const activeList = category === "Commercial" && viewMode === "videos" ? videos : images;
+    const activeList =
+      (images.length === 0 && videos.length > 0) || viewMode === "videos" ? videos : images;
 
     const onKey = (e) => {
       if (e.key === "Escape") setLightboxIdx(null);
@@ -96,12 +197,23 @@ export default function WorkDetail() {
     );
   }
 
-  const currentIdx = projects.findIndex((p) => p.category === category);
-  const nextProject = projects[(currentIdx + 1) % projects.length];
-  const prevProject = projects[(currentIdx - 1 + projects.length) % projects.length];
-
-  const mediaList = category === "Commercial" && viewMode === "videos" ? videos : images;
-  const hasEndpoint = Boolean(CLOUDINARY_IMAGE_ENDPOINTS[category]);
+  const isWebsiteDev = category === "Website Development";
+  // Long single words (e.g. "DEVELOPMENT") can't wrap, so scale the hero title
+  // down for them to keep it inside the frame on small screens.
+  const longestWord = workDetail.title
+    .split(" ")
+    .reduce((a, b) => (b.length > a.length ? b : a), "");
+  const titleSize =
+    longestWord.length > 8
+      ? "text-[clamp(22px,5.6vw,106px)]"
+      : "text-[clamp(30px,7.8vw,122px)]";
+  const videosOnly = images.length === 0 && videos.length > 0;
+  const mode = videosOnly ? "videos" : viewMode;
+  const mediaList = mode === "videos" ? videos : images;
+  const hasEndpoint = Boolean(
+    CLOUDINARY_IMAGE_ENDPOINTS[category] || CLOUDINARY_VIDEO_ENDPOINTS[category]
+  );
+  const showToggle = images.length > 0 && videos.length > 0;
   const showGallery = hasEndpoint && mediaList.length > 0;
 
   return (
@@ -128,56 +240,32 @@ export default function WorkDetail() {
         </div>
 
         <div className="mx-auto max-w-[1440px] px-5 md:px-10 relative z-10">
-          <Link
-            to="/work"
-            className="group inline-flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.22em] text-white/60 transition-colors hover:text-brand-rec"
-          >
-            <ArrowLeft size={14} className="transition-transform group-hover:-translate-x-1" />
-            Back to Archive
-          </Link>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3 font-mono-tech text-[11px] uppercase tracking-[0.24em] text-white/55">
+          <div className="flex flex-wrap items-center gap-3 font-mono-tech text-[11px] uppercase tracking-[0.24em] text-white/55">
             <span className="h-2 w-2 rounded-full" style={{ background: workDetail.color }} />
             <span>{workDetail.discipline}</span>
             <span>·</span>
             <span>{category}</span>
           </div>
 
-          <h1 className="mt-4 max-w-5xl font-display text-[clamp(38px,7.8vw,122px)] font-extrabold uppercase leading-[0.89] tracking-tight">
+          <h1 className={`mt-4 w-full font-display ${titleSize} font-extrabold uppercase leading-[0.89] tracking-tight`}>
             <CharReveal text={workDetail.title} immediate />
           </h1>
-
-          <div className="mt-7 grid items-end gap-8 border-b border-white/10 pb-8 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <p className="font-grotesk text-lg font-medium text-white/85 md:text-xl">
-                {workDetail.subtitle}
-              </p>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/60 md:text-base">
-                {workDetail.description}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3 lg:col-span-5 lg:justify-end">
-              {!loading && images.length > 0 && (
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-base-2 px-3.5 py-1.5 font-mono-tech text-[11px] uppercase tracking-[0.18em] text-white/75">
-                  <ImageIcon size={13} className="text-brand-rec" /> {images.length} Stills
-                </span>
-              )}
-              {!loading && videos.length > 0 && (
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-base-2 px-3.5 py-1.5 font-mono-tech text-[11px] uppercase tracking-[0.18em] text-white/75">
-                  <Film size={13} className="text-brand-1" /> {videos.length} Films
-                </span>
-              )}
-            </div>
-          </div>
         </div>
       </section>
 
       {/* ============================================================
           GALLERY & COMMERCIAL MEDIA SWITCHER
       ============================================================ */}
-      <section className="mx-auto max-w-[1440px] px-5 pb-20 md:px-10">
-        {category === "Commercial" && (
+      <section className="w-full px-3 pb-20 md:px-6">
+        <Link
+          to="/work"
+          className="group mb-8 inline-flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.22em] text-white/60 transition-colors hover:text-brand-rec"
+        >
+          <ArrowLeft size={14} className="transition-transform group-hover:-translate-x-1" />
+          Back to Archive
+        </Link>
+
+        {showToggle && (
           <div className="mb-10 flex justify-center">
             <div className="inline-flex rounded-full border border-white/15 bg-base-2 p-1">
               {[
@@ -211,9 +299,18 @@ export default function WorkDetail() {
           </div>
         )}
 
+        {/* Website Development — live client site cards */}
+        {!loading && isWebsiteDev && (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {WEBSITE_PROJECTS.map((site, index) => (
+              <WebsiteCard key={site.url} site={site} index={index} />
+            ))}
+          </div>
+        )}
+
         {/* Loading State */}
-        {loading && (
-          <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
+        {loading && !isWebsiteDev && (
+          <div className="columns-2 gap-3 md:columns-4 lg:columns-5">
             {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
               <div
                 key={i}
@@ -238,7 +335,7 @@ export default function WorkDetail() {
         )}
 
         {/* Empty State */}
-        {!loading && !error && !showGallery && (
+        {!loading && !error && !showGallery && !isWebsiteDev && (
           <div className="grid place-items-center rounded-3xl border border-white/10 card-surface py-20 text-center">
             <ImageIcon size={28} className="text-white/35" />
             <p className="mt-4 font-display text-2xl font-bold">Gallery coming soon</p>
@@ -254,11 +351,11 @@ export default function WorkDetail() {
 
         {/* Masonry Media Grid (zero-CLS via real Cloudinary dimensions) */}
         {!loading && !error && showGallery && (
-          <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
+          <div className="columns-2 gap-3 md:columns-4 lg:columns-5">
             <AnimatePresence mode="popLayout">
               {mediaList.map((item, index) => (
                 <motion.div
-                  key={`${viewMode}-${item.id}`}
+                  key={`${mode}-${item.id}`}
                   layout
                   initial={{ opacity: 0, y: 24 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -266,7 +363,7 @@ export default function WorkDetail() {
                   transition={{ duration: 0.45, delay: Math.min(index * 0.03, 0.35), ease: EASE }}
                   className="group relative mb-4 break-inside-avoid overflow-hidden rounded-2xl border border-white/10 bg-base-2"
                 >
-                  {viewMode === "images" ? (
+                  {mode === "images" ? (
                     <button
                       type="button"
                       onClick={() => setLightboxIdx(index)}
@@ -305,14 +402,11 @@ export default function WorkDetail() {
                         className="w-full"
                         style={{ aspectRatio: `${item.width} / ${item.height}` }}
                         onContextMenu={(e) => e.preventDefault()}
-                        controls
+                        autoPlay
+                        muted
+                        loop
                         playsInline
-                        preload="metadata"
-                        onPlay={(e) => {
-                          document.querySelectorAll("video").forEach((v) => {
-                            if (v !== e.target && !v.paused) v.pause();
-                          });
-                        }}
+                        preload="auto"
                       />
                     </div>
                   )}
@@ -324,52 +418,10 @@ export default function WorkDetail() {
       </section>
 
       {/* ============================================================
-          NEXT / PREVIOUS ARCHIVE SWITCHER
+          BOOK THIS STYLE CTA
       ============================================================ */}
       <section className="mx-auto max-w-[1440px] border-t border-white/10 px-5 py-16 md:px-10">
-        <div className="grid gap-6 md:grid-cols-2">
-          <Link
-            to={`/work/${encodeURIComponent(prevProject.category)}`}
-            data-cursor="PREV"
-            className="group flex items-center justify-between rounded-2xl border border-white/10 bg-base-2 p-6 transition-colors hover:border-brand-rec/60"
-          >
-            <div>
-              <div className="eyebrow flex items-center gap-2 text-white/45">
-                <ArrowLeft size={12} /> Previous Archive
-              </div>
-              <div className="mt-2 font-display text-2xl font-bold tracking-tight">
-                {prevProject.title}
-              </div>
-            </div>
-            <img
-              src={prevProject.poster}
-              alt={prevProject.title}
-              className="h-16 w-20 rounded-xl object-cover opacity-75 transition-opacity group-hover:opacity-100"
-            />
-          </Link>
-
-          <Link
-            to={`/work/${encodeURIComponent(nextProject.category)}`}
-            data-cursor="NEXT"
-            className="group flex items-center justify-between rounded-2xl border border-white/10 bg-base-2 p-6 transition-colors hover:border-brand-rec/60"
-          >
-            <img
-              src={nextProject.poster}
-              alt={nextProject.title}
-              className="h-16 w-20 rounded-xl object-cover opacity-75 transition-opacity group-hover:opacity-100"
-            />
-            <div className="text-right">
-              <div className="eyebrow flex items-center justify-end gap-2 text-white/45">
-                Next Archive <ArrowRight size={12} />
-              </div>
-              <div className="mt-2 font-display text-2xl font-bold tracking-tight">
-                {nextProject.title}
-              </div>
-            </div>
-          </Link>
-        </div>
-
-        <Reveal className="mt-10">
+        <Reveal>
           <div className="relative overflow-hidden flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-white/10 card-featured p-8 md:p-12">
             <div className="pointer-events-none absolute inset-0">
               <FloatingLines

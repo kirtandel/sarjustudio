@@ -410,6 +410,25 @@ html.lenis body {
   scrollbar-width: none;
 }
 
+/* Animated "travelling" border used by the Home Disciplines cards */
+@property --card-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes cardBorderSpin {
+  to {
+    --card-angle: 360deg;
+  }
+}
+.card-border-spin {
+  animation: cardBorderSpin 4s linear infinite;
+  animation-play-state: paused;
+}
+.group:hover .card-border-spin {
+  animation-play-state: running;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -1,6 +1,5 @@
-import React, { useRef } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
-import { motion, useScroll, useSpring } from "framer-motion";
 import {
   Sparkles,
   Scissors,
@@ -18,12 +17,11 @@ import {
   Wand2,
   Image,
 } from "lucide-react";
-import { profile, tools, journey } from "../data/mock";
+import { profile, tools } from "../data/mock";
 import Marquee from "../components/motion/Marquee";
 import Magnetic from "../components/motion/Magnetic";
-import { Reveal, CharReveal, EASE } from "../components/motion/Reveal";
+import { Reveal, CharReveal } from "../components/motion/Reveal";
 import FluxLines from "../components/backgrounds/FluxLines";
-import FloatingLines from "../components/backgrounds/FloatingLines";
 import useIsLightMode from "../hooks/useIsLightMode";
 
 const skills = [
@@ -83,12 +81,6 @@ const statCards = [
 
 export default function About() {
   const isLight = useIsLightMode();
-  const timelineRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ["start 75%", "end 70%"],
-  });
-  const lineScale = useSpring(scrollYProgress, { stiffness: 120, damping: 28, mass: 0.3 });
 
   return (
     <main className="relative overflow-x-clip pt-20 md:pt-24">
@@ -218,81 +210,6 @@ export default function About() {
               <p className="mt-2 text-sm leading-relaxed text-white/60">{s.desc}</p>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* ============================================================
-          TIMELINE (2023 — 2026)
-      ============================================================ */}
-      <section className="relative overflow-hidden border-y border-white/10 bg-base-2 py-20 md:py-28">
-        <div className="pointer-events-none absolute inset-0">
-          <FloatingLines
-            linesGradient={["#FF3B1D", "#7C5CFF", "#C084FC"]}
-            enabledWaves={["top", "middle", "bottom"]}
-            lineCount={[6, 8, 6]}
-            lineDistance={[6, 5, 6]}
-            lineWidth={1.45}
-            glow={1.55}
-            brightness={1.3}
-            topWavePosition={{ x: 6, y: 0.35, rotate: -0.18 }}
-            middleWavePosition={{ x: 3, y: 0, rotate: 0.12 }}
-            bottomWavePosition={{ x: 1.5, y: -0.35, rotate: -0.22 }}
-            bendStrength={-0.45}
-            lightMode={isLight}
-            mixBlendMode="normal"
-            opacity={isLight ? 0.3 : 0.68}
-            interactive
-            clickSwirl
-          />
-        </div>
-        <div className="relative z-10 mx-auto max-w-[1440px] px-5 md:px-10">
-          <Reveal>
-            <div className="eyebrow text-brand-rec">The Journey // 2023 — 2026</div>
-            <h2 className="mt-3 font-display text-3xl font-bold uppercase tracking-tight md:text-5xl">
-              From creator to{" "}
-              <span className="italic-accent grad-text lowercase font-normal">digital studio.</span>
-            </h2>
-          </Reveal>
-
-          <div ref={timelineRef} className="relative mt-16 pl-9 md:pl-0">
-            <div className="absolute left-3 top-0 h-full w-px bg-white/10 md:left-1/2" />
-            <motion.div
-              style={{ scaleY: lineScale }}
-              className="absolute left-3 top-0 h-full w-px origin-top bg-gradient-to-b from-brand-rec via-brand-1 to-brand-2 md:left-1/2"
-            />
-
-            <div className="space-y-12">
-              {journey.map((j, i) => (
-                <motion.div
-                  key={j.year}
-                  initial={{ opacity: 0, y: 28 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-70px" }}
-                  transition={{ duration: 0.6, ease: EASE }}
-                  className="relative md:grid md:grid-cols-2 md:gap-14"
-                >
-                  <span className="absolute -left-[30px] top-2 grid h-5 w-5 place-items-center rounded-full border border-white/20 bg-base md:left-1/2 md:-translate-x-1/2">
-                    <span className="h-2 w-2 rounded-full bg-brand-rec" />
-                  </span>
-
-                  <div className={i % 2 ? "md:order-2 md:pl-14" : "md:pr-14 md:text-right"}>
-                    <div className="font-display text-5xl font-bold leading-none grad-text md:text-6xl">
-                      {j.year}
-                    </div>
-                    <div className="mt-2 font-grotesk text-lg font-semibold tracking-tight">
-                      {j.title}
-                    </div>
-                  </div>
-
-                  <div className={`mt-3 md:mt-0 ${i % 2 ? "md:pr-14 md:text-right" : "md:pl-14"}`}>
-                    <div className="card-surface inline-block p-6 text-left">
-                      <p className="text-sm leading-relaxed text-white/70 md:text-base">{j.desc}</p>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 

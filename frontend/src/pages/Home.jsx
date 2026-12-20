@@ -12,12 +12,17 @@ import {
   Lock,
   Instagram,
   Sparkles,
+  Globe,
+  Palette,
+  Wand2,
+  Package,
+  Film,
 } from "lucide-react";
 import { profile, tools, testimonials, socials } from "../data/mock";
 import { fetchServicesGallery } from "../services/cloudinary";
 import Marquee from "../components/motion/Marquee";
 import Magnetic from "../components/motion/Magnetic";
-import ServicesGallery, { serviceLabel } from "../components/ServicesGallery";
+import { serviceLabel } from "../components/ServicesGallery";
 import CountUp from "../components/motion/CountUp";
 import { Reveal, CharReveal, EASE } from "../components/motion/Reveal";
 import FluxLines from "../components/backgrounds/FluxLines";
@@ -25,6 +30,58 @@ import FloatingLines from "../components/backgrounds/FloatingLines";
 import useIsLightMode from "../hooks/useIsLightMode";
 
 gsap.registerPlugin(ScrollTrigger);
+
+/* The six studio disciplines — the "Visual anthology" teaser on the home page. */
+const HOME_DISCIPLINES = [
+  {
+    label: "Website Development",
+    slug: "website-development",
+    discipline: "Web",
+    color: "#22D3EE",
+    blurb: "Live client sites, built and shipped end to end.",
+    icon: Globe,
+  },
+  {
+    label: "AI Images",
+    slug: "ai",
+    discipline: "AI Content",
+    color: "#C084FC",
+    blurb: "Concept-driven synthetic frames, refined by hand.",
+    icon: Sparkles,
+  },
+  {
+    label: "Graphic Design",
+    slug: "graphics",
+    discipline: "Design",
+    color: "#FF7A1A",
+    blurb: "Posters, thumbnails and brand visuals.",
+    icon: Palette,
+  },
+  {
+    label: "Photo Edit",
+    slug: "photo-edit",
+    discipline: "Retouching",
+    color: "#F59E0B",
+    blurb: "Cinematic retouching and colour grading.",
+    icon: Wand2,
+  },
+  {
+    label: "Product Shoot",
+    slug: "product-shoot",
+    discipline: "Studio",
+    color: "#EF4444",
+    blurb: "Studio-lit product photography and 360° visuals.",
+    icon: Package,
+  },
+  {
+    label: "Video Editing",
+    slug: "video",
+    discipline: "Post",
+    color: "#7C5CFF",
+    blurb: "Story-first cuts, colour and sound.",
+    icon: Film,
+  },
+];
 
 export default function Home() {
   const isLight = useIsLightMode();
@@ -132,7 +189,6 @@ export default function Home() {
             REC ● {timecode}
           </span>
           <span className="hidden sm:inline">{profile.role} — {profile.location}</span>
-          <span>8 DISCIPLINES · 24FPS</span>
         </div>
 
         {/* Main Asymmetric Composition */}
@@ -358,7 +414,96 @@ export default function Home() {
             </Link>
           </div>
 
-          <ServicesGallery className="mt-14" />
+          {/* Discipline Index — auto-moving horizontal carousel (pauses on hover) */}
+          <div className="mask-fade-x relative mt-14 overflow-hidden md:-mx-10">
+            <div
+              className="flex w-max animate-marquee-rev hover:[animation-play-state:paused]"
+              style={{ animationDuration: "48s" }}
+            >
+              {[0, 1].map((copy) => (
+                <div key={copy} className="flex shrink-0" aria-hidden={copy === 1 || undefined}>
+                  {HOME_DISCIPLINES.map((d, i) => {
+                    const Icon = d.icon;
+                    return (
+                      <Link
+                        key={d.slug}
+                        to={`/work/${d.slug}`}
+                        data-cursor="VIEW"
+                        className="group relative mr-5 flex min-h-[150px] w-[74vw] shrink-0 flex-col overflow-hidden rounded-3xl border border-white/10 bg-panel p-5 sm:w-[52vw] md:mr-6 md:min-h-[170px] lg:w-[30vw] xl:w-[24rem]"
+                      >
+                        {/* Accent tint wash on hover */}
+                        <span
+                          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                          style={{ background: `linear-gradient(155deg, ${d.color}22, transparent 62%)` }}
+                          aria-hidden="true"
+                        />
+                        {/* Corner glow */}
+                        <span
+                          className="pointer-events-none absolute -right-16 -top-20 h-52 w-52 rounded-full opacity-40 blur-3xl"
+                          style={{ background: d.color }}
+                          aria-hidden="true"
+                        />
+
+                        {/* Header — icon badge + accent index (top right) */}
+                        <div className="relative flex items-start justify-between">
+                          <span
+                            className="grid h-10 w-10 place-items-center rounded-xl text-white shadow-lg transition-transform duration-500 group-hover:scale-110"
+                            style={{ background: d.color }}
+                          >
+                            <Icon size={18} />
+                          </span>
+                          <span
+                            className="select-none font-display text-4xl font-black leading-none opacity-50"
+                            style={{ color: d.color }}
+                            aria-hidden="true"
+                          >
+                            {String(i + 1).padStart(2, "0")}
+                          </span>
+                        </div>
+
+                        <div className="relative mt-auto pt-5">
+                          <span className="eyebrow text-white/45">{d.discipline}</span>
+                          <h3 className="mt-1.5 font-display text-xl font-bold tracking-tight md:text-2xl">
+                            {d.label}
+                          </h3>
+                        </div>
+
+                        <div className="relative mt-4">
+                          <span className="block h-px w-full overflow-hidden bg-white/10">
+                            <span
+                              className="block h-full w-0 transition-all duration-500 ease-out group-hover:w-full"
+                              style={{ background: d.color }}
+                            />
+                          </span>
+                          <span className="mt-3 inline-flex items-center gap-2 font-mono-tech text-[10px] uppercase tracking-[0.22em] text-white/55 transition-colors group-hover:text-white">
+                            View Collection
+                            <ArrowUpRight
+                              size={13}
+                              className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                            />
+                          </span>
+                        </div>
+
+                        {/* Travelling accent border (hover) */}
+                        <span
+                          aria-hidden="true"
+                          className="card-border-spin pointer-events-none absolute inset-0 rounded-3xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                          style={{
+                            padding: "1.5px",
+                            background: `conic-gradient(from var(--card-angle), transparent 0deg, ${d.color} 70deg, transparent 150deg, transparent 210deg, ${d.color} 290deg, transparent 360deg)`,
+                            mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                            WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                            maskComposite: "exclude",
+                            WebkitMaskComposite: "xor",
+                          }}
+                        />
+                      </Link>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 

@@ -4,16 +4,20 @@
 const CLOUD_NAME = "dmw97yicm";
 
 export const CLOUDINARY_IMAGE_ENDPOINTS = {
+  "AI Images": "aiimg.json",
   Branding: "aiimg.json",
   Commercial: "commercialimg.json",
   Events: "eventsimg.json",
+  Graphics: "graphicsimg.json",
   "Graphic Design": "graphicsimg.json",
+  "Photo Edit": "preweddingimg.json",
   "Product Shoot": "productsimg.json",
   "Website Design": "websiteimg.json",
 };
 
 export const CLOUDINARY_VIDEO_ENDPOINTS = {
   Commercial: "commercialvideo.json",
+  "Video Editing": "commercialvideo.json",
 };
 
 const mediaCache = new Map();

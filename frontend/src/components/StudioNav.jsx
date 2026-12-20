@@ -20,7 +20,7 @@ export default function StudioNav() {
   const [hoveredIdx, setHoveredIdx] = useState(0);
   const [hoverMenu, setHoverMenu] = useState(false);
   const [wordVw, setWordVw] = useState(22);
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);  const [scrolled, setScrolled] = useState(false);
   const measureRef = useRef(null);
   const location = useLocation();
   const isLight = useIsLightMode();
@@ -37,6 +37,15 @@ export default function StudioNav() {
   useEffect(() => {
     setOpen(false);
   }, [location.pathname]);
+
+  // Hide the nav's FluxLines backdrop once the page is scrolled so it scrolls
+  // away with the hero instead of staying pinned over the content below.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -111,10 +120,43 @@ export default function StudioNav() {
     <>
       {/* TOP FLOATING CORNERS — Ultra-compact minimal nav */}
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-center justify-between px-3 py-2.5 md:px-6 md:py-3.5">
+        {/* FluxLines backdrop — flows out of the nav and melts into the page hero.
+            Shown on every page except the Home hero (there the hero canvas already
+            reaches the top) and fades/slides up once the page is scrolled. */}
+        {!open && location.pathname !== "/" && (
+          <div
+            aria-hidden
+            className={`pointer-events-none absolute inset-x-0 top-0 h-[170px] md:h-[210px] transition-all duration-500 ease-out ${
+              scrolled ? "-translate-y-10 opacity-0" : "translate-y-0 opacity-100"
+            }`}
+            style={{
+              maskImage:
+                "linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 38%, rgba(0,0,0,0) 100%)",
+              WebkitMaskImage:
+                "linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 38%, rgba(0,0,0,0) 100%)",
+            }}
+          >
+            <FluxLines
+              colors={["#FF3B1D", "#7C5CFF", "#C084FC"]}
+              speed={0.42}
+              scale={1.5}
+              glow={1.85}
+              rimWidth={0.22}
+              lineWidth={1.1}
+              flowDirection="down"
+              lightMode={isLight}
+              mixBlendMode={isLight ? "normal" : "screen"}
+              opacity={isLight ? 0.28 : 0.45}
+              mouseInteraction
+              clickSwirl
+            />
+          </div>
+        )}
+
         {/* Top-Left Studio Anchor */}
         <Link
           to="/"
-          className="pointer-events-auto group flex items-center gap-2 rounded-full border border-white/10 bg-[var(--nav-bg)] px-2.5 py-1.5 backdrop-blur-xl transition-colors hover:border-brand-rec/50"
+          className="pointer-events-auto relative z-10 group flex items-center gap-2 rounded-full border border-white/10 bg-[var(--nav-bg)] px-2.5 py-1.5 backdrop-blur-xl transition-colors hover:border-brand-rec/50"
           data-cursor="HOME"
         >
           <span className="grid h-6 w-6 place-items-center rounded-md bg-[#0d0d12] ring-1 ring-white/10">
@@ -128,7 +170,7 @@ export default function StudioNav() {
         </Link>
 
         {/* Top-Right Utility Controls */}
-        <div className="pointer-events-auto flex items-center gap-2">
+        <div className="pointer-events-auto relative z-10 flex items-center gap-2">
           <ThemeToggle />
 
           {/* Unique aperture menu trigger */}

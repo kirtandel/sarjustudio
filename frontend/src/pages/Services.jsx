@@ -48,11 +48,6 @@ export default function Services() {
               <CharReveal text="STORY." delay={0.34} immediate />
             </span>
           </h1>
-
-          <p className="mt-7 max-w-2xl text-sm leading-relaxed text-white/65 md:text-base">
-            A full-service digital creation studio offering end-to-end visual production — from
-            concept and shooting to color grading, motion graphics, and custom web deployment.
-          </p>
         </div>
       </section>
 

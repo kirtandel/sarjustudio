@@ -229,6 +229,7 @@ export const projects = [
 export const workDetails = {
   "Graphic Design": {
     title: "Graphic Design",
+    slug: "graphic-design",
     discipline: "Design",
     subtitle: "Creative Visual Design Solutions",
     description:
@@ -237,6 +238,7 @@ export const workDetails = {
   },
   Events: {
     title: "Event Shoots",
+    slug: "events",
     discipline: "Events",
     subtitle: "Memorable Event Photography",
     description:
@@ -245,6 +247,7 @@ export const workDetails = {
   },
   "Website Design": {
     title: "Website Design",
+    slug: "website-design",
     discipline: "Digital",
     subtitle: "Modern Web Design Solutions",
     description:
@@ -253,6 +256,7 @@ export const workDetails = {
   },
   "Product Shoot": {
     title: "Product Shoots",
+    slug: "product-shoot",
     discipline: "Studio",
     subtitle: "Professional Product Photography",
     description:
@@ -261,6 +265,7 @@ export const workDetails = {
   },
   Commercial: {
     title: "Commercial Shoots",
+    slug: "commercial",
     discipline: "Brands",
     subtitle: "Commercial Photography & Videography",
     description:
@@ -269,13 +274,114 @@ export const workDetails = {
   },
   Branding: {
     title: "Branding",
+    slug: "branding",
     discipline: "Identity",
     subtitle: "Brand Identity & Design Systems",
     description:
       "Complete brand identity systems — logos, typography, colour palettes, and guidelines that make businesses instantly recognisable across India.",
     color: "#7C5CFF",
   },
+  "AI Images": {
+    title: "AI Images",
+    slug: "ai",
+    discipline: "AI Content",
+    subtitle: "Synthetic Imagery, Crafted With Intent",
+    description:
+      "Concept-driven AI imagery — product mockups, surreal backdrops and campaign visuals generated, then refined by hand so every frame still feels on-brand.",
+    color: "#C084FC",
+  },
+  Graphics: {
+    title: "Graphic Design",
+    slug: "graphics",
+    discipline: "Design",
+    subtitle: "Posters, Thumbnails & Brand Visuals",
+    description:
+      "Scroll-stopping graphics — posters, thumbnails, social creatives and ad sets built on clean hierarchy, confident type and a sharp colour sense.",
+    color: "#FF7A1A",
+  },
+  "Photo Edit": {
+    title: "Photo Edit",
+    slug: "photo-edit",
+    discipline: "Retouching",
+    subtitle: "Colour, Cleanup & Cinematic Retouch",
+    description:
+      "Frame-by-frame retouching — skin cleanup, colour grading, background replacement and cinematic tone work that lifts raw captures into final imagery.",
+    color: "#F59E0B",
+  },
+  "Video Editing": {
+    title: "Video Editing",
+    slug: "video",
+    discipline: "Post",
+    subtitle: "Cut, Colour & Sound",
+    description:
+      "Story-first edits for brands and creators — rhythm-driven cuts, colour grading, sound design and motion graphics that keep eyes locked to the frame.",
+    color: "#7C5CFF",
+  },
+  "Website Development": {
+    title: "Website Development",
+    slug: "website-development",
+    discipline: "Web",
+    subtitle: "Live Sites, Built & Shipped",
+    description:
+      "End-to-end website development — design, build and deployment for cafés, restaurants, fitness studios, clinics, schools and startups, all live and running in production.",
+    color: "#22D3EE",
+  },
 };
+
+/* ============================================================
+   WEBSITE DEVELOPMENT — live client builds (homepage previews)
+============================================================ */
+
+/** Live homepage screenshot via the free WordPress mShots service. */
+export const websiteShotUrl = (url, w = 1280, h = 880) =>
+  `https://s0.wp.com/mshots/v1/${encodeURIComponent(url)}?w=${w}&h=${h}`;
+
+/**
+ * Fallback screenshot provider (microlink) for the few sites the mShots service
+ * can't capture — it returns a blank/error page for those, so they opt in here.
+ */
+export const fallbackShotUrl = (url) =>
+  `https://api.microlink.io/?url=${encodeURIComponent(url)}&screenshot=true&meta=false&embed=screenshot.url`;
+
+export const WEBSITE_PROJECTS = [
+  { name: "Music & Mountains", url: "https://www.musicandmountains.in/", tag: "Hospitality" },
+  { name: "Red Cedar Hospitality", url: "https://redcedarhospitality.com/", tag: "Hospitality", fallback: true },
+  { name: "Sip The Kick", url: "https://www.sipthekick.com/", tag: "Food & Beverage" },
+  { name: "Café Vagabond", url: "https://www.cafevagabond.in/", tag: "Café" },
+  { name: "Café De Flora", url: "https://cafedeflora.com/", tag: "Café" },
+  { name: "United Coffee House", url: "https://unitedcoffeehouse.in/", tag: "Café" },
+  { name: "Mauji Cafe", url: "https://www.maujicafe.com/", tag: "Café" },
+  { name: "Zen Cafe", url: "https://www.zencafe.co/", tag: "Café" },
+  { name: "Café Deja Vu", url: "https://www.cafedejavu.in/", tag: "Café" },
+  { name: "Dr. Ravi's", url: "https://drravis.co.in/", tag: "Healthcare" },
+  { name: "Chai Days", url: "https://chaidays.in/", tag: "Food & Beverage" },
+  { name: "Dev's American Cafe", url: "https://devsamericancafe.vercel.app/", tag: "Café" },
+  { name: "Bon Appétit", url: "https://bon-appetit-hyd.vercel.app/", tag: "Restaurant", fallback: true },
+  { name: "Spicy Treat", url: "https://spicy-treat-restaurant-nklh.vercel.app/", tag: "Restaurant" },
+  { name: "The Being Strong Fitness", url: "https://www.thebeingstrongfitness.in/", tag: "Fitness" },
+  { name: "SMV Fitness India", url: "https://smvfitnessindia.com/", tag: "Fitness" },
+  { name: "Build My Startup Co", url: "https://buildmystartupco.vercel.app/", tag: "Startup" },
+  { name: "The Dream Uni", url: "https://thedreamuni.vercel.app/", tag: "Education", fallback: true },
+  { name: "Clinical Management", url: "https://clinical-management-omega.vercel.app/", tag: "Healthcare" },
+  { name: "Ayodhya Restaurant", url: "https://ayodhya-restaurant-premium-website.vercel.app/", tag: "Restaurant" },
+  { name: "Indian Cafe System", url: "https://indian-cafe-management-system.vercel.app/", tag: "Web App" },
+  { name: "RR Tourism", url: "https://rr-tourism-website.vercel.app/", tag: "Tourism" },
+  { name: "Unique School", url: "https://unique-school-preview.vercel.app/", tag: "Education" },
+];
+
+/** Map of work category -> clean URL slug (e.g. "AI Images" -> "ai"). */
+export const workCategorySlugs = Object.entries(workDetails).reduce((acc, [category, d]) => {
+  if (d.slug) acc[category] = d.slug;
+  return acc;
+}, {});
+
+/** Resolve a /work/:param value (clean slug or raw category name) to a work category key. */
+export function resolveWorkCategory(param) {
+  if (!param) return "";
+  if (workDetails[param]) return param;
+  const match = Object.entries(workDetails).find(([, d]) => d.slug === param);
+  return match ? match[0] : param;
+}
 
 export const testimonials = [
   {
